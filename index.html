@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ebb">
+<meta name="description" content="Fluid in, urine out: recorded by a toilet clip or by hand, tracked over time and shared with your care team. A class prototype.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<title>Ebb</title>
+<!-- kit parts=tokens,base,phone sha=3affe82d5b0f: generated from kit/kit.css by kit/tools/sync.py; edit the kit, then sync -->
+<style>@layer kit{
+/* ============================== part: tokens ============================== */
+:root{
+  --brand:#4169e1;
+  --brand-night:color-mix(in srgb,var(--brand) 63%,#fff);
+  --primary:var(--brand); --primary-hover:color-mix(in srgb,var(--brand) 92%,#000); --on-primary:#ffffff;
+  --brand-ink:color-mix(in srgb,var(--brand) 85%,#000); --mark:var(--brand);
+  --row-hover:color-mix(in srgb,var(--brand) 12%,#fff); --row-press:color-mix(in srgb,var(--brand) 20%,#fff);
+  /* A chip or toggle that is on wears the row tint, in every theme, as Plumy's do. */
+  --chip-on:var(--row-hover); --chip-on-hover:var(--row-press);
+  --chip-on-ink:var(--fg);
+  --wash:color-mix(in srgb,var(--brand) 16%,transparent);
+  /* The brand as a status tint, for an app whose brand takes over a status
+     hue (Calories' green is its success, the tracker's blue its info). */
+  --brand-pale:color-mix(in srgb,var(--brand) 12%,#fff);
+  --ring:#18181b; --ring-halo:color-mix(in srgb,var(--mark) 50%,transparent);
+
+  --canvas:#f2f2f7; --card:#ffffff; --popover:#ffffff;
+  --fg:#18181b; --muted:#5f5f68; --faint:#a1a1aa;
+  --sep:color-mix(in srgb,#18181b 25%,transparent);
+  --fill:color-mix(in srgb,#18181b 6%,transparent); --fill-strong:color-mix(in srgb,#18181b 11%,transparent);
+  --fill-press:color-mix(in srgb,#18181b 18%,transparent);
+  --track:color-mix(in srgb,#18181b 12%,transparent);
+  /* A grey group inside a sheet: --fill over the sheet, opaque, so a swipe
+     row's Delete cannot show through it. */
+  --group:color-mix(in srgb,#18181b 6%,var(--popover));
+  --row-grey:color-mix(in srgb,#18181b 11%,#ffffff);
+  --link:#2563eb;
+  --danger:#dc2626; --danger-ink:#b91c1c; --danger-tint:#fdeaea;
+  /* The red that carries white text (a red button, a swipe's Delete) stays red
+     in dark: white on dark's brighter red is 3.4:1, on this 4.8:1. */
+  --danger-fill:#dc2626;
+  --success:#16a34a; --success-ink:#147f3c; --success-tint:#e7f6ec;
+  --info-ink:#1d4ed8; --info-tint:#e8eefc; --warning:#f59e0b;
+  /* AI output is indigo, its only job. */
+  --ai-ink:#4f46e5; --ai-tint:color-mix(in srgb,#4f46e5 12%,#ffffff);
+  --glass:color-mix(in srgb,#ffffff 80%,transparent);
+  --shadow-menu:0 16px 40px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.05),0 0 0 .5px rgba(0,0,0,.07);
+  --shadow-elevated:0 24px 60px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.07);
+  --shadow-chip:0 1px 3px rgba(0,0,0,.10); --thumb:#ffffff; --scrim:rgba(0,0,0,.32);
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r-card:14.4px; --r-sm:9px; --r-field:10.8px; --r-panel:21.6px;
+  --ease-standard:cubic-bezier(.32,.72,0,1); --ease-out:cubic-bezier(.2,0,0,1); --ease-spring:cubic-bezier(.34,1.36,.64,1);
+  /* The tab bar's height above the safe area, for what floats over it. */
+  --tabbar-h:54px;
+  color-scheme:light;
+}
+/* The Mac's Settings, where the sidebar would show (pointer and room): white page, grey box. */
+@media (min-width:750px) and (hover:hover) and (pointer:fine),(min-width:1201px){
+  :root{--canvas:#ffffff;--card:#f7f7f7;--sep:color-mix(in srgb,#18181b 5%,transparent);--row-grey:color-mix(in srgb,#18181b 11%,#f7f7f7)}
+}
+/* Dark, twice: by the system unless the page pins light, and by data-theme. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --canvas:#000000; --card:#1c1c1e; --popover:#2c2c2e;
+  --fg:#f5f5f7; --muted:#98989f; --faint:#636366;
+  --sep:color-mix(in srgb,#f5f5f7 13%,transparent);
+  --fill:color-mix(in srgb,#f5f5f7 14%,transparent); --fill-strong:color-mix(in srgb,#f5f5f7 20%,transparent);
+  --fill-press:color-mix(in srgb,#f5f5f7 24%,transparent);
+  --track:color-mix(in srgb,#f5f5f7 18%,transparent);
+  --group:color-mix(in srgb,#f5f5f7 14%,var(--popover));
+  --row-hover:#2c2c2e; --row-press:#3a3a3c; --row-grey:#2c2c2e;
+  --chip-on-ink:var(--brand-night);
+  --brand-ink:var(--brand-night); --mark:var(--brand-night);
+  --brand-pale:color-mix(in srgb,var(--brand) 22%,#1c1c1e);
+  --wash:color-mix(in srgb,#f5f5f7 14%,transparent);
+  --link:#409cff;
+  --danger:#ff453a; --danger-ink:#ff6961; --danger-tint:color-mix(in srgb,#ff453a 18%,#1c1c1e);
+  --success:#30d158; --success-ink:#30d158; --success-tint:color-mix(in srgb,#30d158 16%,#1c1c1e);
+  --info-ink:#409cff; --info-tint:color-mix(in srgb,#0a84ff 18%,#1c1c1e); --warning:#ff9f0a;
+  --ai-ink:#a5b4fc; --ai-tint:color-mix(in srgb,#4f46e5 22%,#1c1c1e);
+  --ring:#f5f5f7; --glass:color-mix(in srgb,#2c2c2e 80%,transparent);
+  --shadow-menu:0 16px 40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.28),0 0 0 .5px rgba(255,255,255,.12);
+  --shadow-elevated:0 24px 60px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3),0 0 0 .5px rgba(255,255,255,.12);
+  --shadow-chip:0 1px 3px rgba(0,0,0,.40); --thumb:#636366; --scrim:rgba(0,0,0,.6); color-scheme:dark}}
+/* On the dark Mac, dialogs sit on #3a3a3c, where night ink 2 reads 3.96:1: --muted lifts to 4.6:1. */
+@media (prefers-color-scheme:dark) and (min-width:750px) and (hover:hover) and (pointer:fine),(prefers-color-scheme:dark) and (min-width:1201px){
+  :root:not([data-theme="light"]){--canvas:#1e1e1e;--card:#252525;--popover:#3a3a3c;--muted:#a5a5aa;--row-hover:#3a3a3c;--row-press:#48484a;--row-grey:#3a3a3c;--sep:color-mix(in srgb,#f5f5f7 5%,transparent);--glass:color-mix(in srgb,#3a3a3c 80%,transparent)}
+}
+:root[data-theme="dark"]{
+  --canvas:#000000; --card:#1c1c1e; --popover:#2c2c2e;
+  --fg:#f5f5f7; --muted:#98989f; --faint:#636366;
+  --sep:color-mix(in srgb,#f5f5f7 13%,transparent);
+  --fill:color-mix(in srgb,#f5f5f7 14%,transparent); --fill-strong:color-mix(in srgb,#f5f5f7 20%,transparent);
+  --fill-press:color-mix(in srgb,#f5f5f7 24%,transparent);
+  --track:color-mix(in srgb,#f5f5f7 18%,transparent);
+  --group:color-mix(in srgb,#f5f5f7 14%,var(--popover));
+  --row-hover:#2c2c2e; --row-press:#3a3a3c; --row-grey:#2c2c2e;
+  --chip-on-ink:var(--brand-night);
+  --brand-ink:var(--brand-night); --mark:var(--brand-night);
+  --brand-pale:color-mix(in srgb,var(--brand) 22%,#1c1c1e);
+  --wash:color-mix(in srgb,#f5f5f7 14%,transparent);
+  --link:#409cff;
+  --danger:#ff453a; --danger-ink:#ff6961; --danger-tint:color-mix(in srgb,#ff453a 18%,#1c1c1e);
+  --success:#30d158; --success-ink:#30d158; --success-tint:color-mix(in srgb,#30d158 16%,#1c1c1e);
+  --info-ink:#409cff; --info-tint:color-mix(in srgb,#0a84ff 18%,#1c1c1e); --warning:#ff9f0a;
+  --ai-ink:#a5b4fc; --ai-tint:color-mix(in srgb,#4f46e5 22%,#1c1c1e);
+  --ring:#f5f5f7; --glass:color-mix(in srgb,#2c2c2e 80%,transparent);
+  --shadow-menu:0 16px 40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.28),0 0 0 .5px rgba(255,255,255,.12);
+  --shadow-elevated:0 24px 60px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3),0 0 0 .5px rgba(255,255,255,.12);
+  --shadow-chip:0 1px 3px rgba(0,0,0,.40); --thumb:#636366; --scrim:rgba(0,0,0,.6); color-scheme:dark}
+@media (min-width:750px) and (hover:hover) and (pointer:fine),(min-width:1201px){
+  :root[data-theme="dark"]{--canvas:#1e1e1e;--card:#252525;--popover:#3a3a3c;--muted:#a5a5aa;--row-hover:#3a3a3c;--row-press:#48484a;--row-grey:#3a3a3c;--sep:color-mix(in srgb,#f5f5f7 5%,transparent);--glass:color-mix(in srgb,#3a3a3c 80%,transparent)}
+}
+/* Increase Contrast. Plain :root, so the dark blocks above still win there. */
+@media (prefers-contrast:more){:root{--muted:#3f3f46}}
+
+/* =============================== part: base =============================== */
+:root{box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+/* 13px is the page's default (subheadline); rows, values and anything typed are 15. */
+body{background:var(--canvas);color:var(--fg);font:400 13px/1.4 var(--sans);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+/* Two quick taps on a control would otherwise zoom the page on iOS. The finger
+   lands on the icon inside a button, so the descendants need it too, and the
+   containers are covered as a backstop. WebKit resets the used value at every
+   overflow:auto or overflow:scroll element, so each scroller is named: an
+   app adds its own (#ui, a table's scroller). Narrower values (pan-y on swipe
+   rows, none on sheet handles) still win. See ../CLAUDE.md, "Fix once". */
+button,input,select,textarea,a,label,summary,[role="button"],
+button *,label *,a *,
+main,.sheet-body,.menu,.menu *,.wheel,.wheel *{touch-action:manipulation}
+button{cursor:pointer;-webkit-appearance:none;appearance:none;border:0;background:none;padding:0}
+:focus{outline:none}
+/* The focus ring is the keyboard's alone: an ink outline with the brand halo
+   outside it. A text field instead rings in the brand on any focus. */
+:focus-visible{outline:2px solid var(--ring);outline-offset:0;box-shadow:0 0 0 5px var(--ring-halo)}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;box-shadow:none}
+.hidden,[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Lucide, drawn: 16px in text and buttons unless a component says otherwise. */
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* =============================== part: phone ============================== */
+/* The page: one column that scrolls, between a nav bar and a tab bar. The
+   gutter is reserved only where a scrollbar takes up layout (touch platforms
+   overlay theirs), so a tab that scrolls and one that does not line up. */
+html{height:100%;-webkit-text-size-adjust:100%;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) transparent}
+@media (pointer:fine){html{scrollbar-gutter:stable}}
+body{margin:0;min-height:100%;overscroll-behavior-y:none}
+body.locked{overflow:hidden}
+input{-webkit-appearance:none;appearance:none;border-radius:0}
+svg{display:block;flex:none}
+/* Opened by code, a dialog keeps its own shadow: the focus ring is not its edge. */
+.alert:focus,.alert:focus-visible,.sheet:focus,.sheet:focus-visible{outline:none;box-shadow:var(--shadow-elevated)}
+.menu:focus,.menu:focus-visible{outline:none;box-shadow:var(--shadow-menu)}
+/* Rows sit flush in a clipping card: the ring goes inside them, halo-less. */
+.card .cell:focus-visible,.pm button:focus-visible,.seg button:focus-visible{outline-offset:-3px;box-shadow:none}
+
+/* --- Navigation bar + large title (design.md §10). The glass arrives the
+   moment the title starts tucking under; blur(0px), not none, so it can
+   animate. --- */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top,0px);
+  -webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);
+  background:transparent;
+  transition:background-color .3s var(--ease-out),-webkit-backdrop-filter .3s var(--ease-out),backdrop-filter .3s var(--ease-out)}
+.navbar.material{background:var(--glass);
+  -webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8)}
+.navbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.5px;
+  background:var(--sep);opacity:0;transition:opacity .3s var(--ease-out)}
+.navbar.material::after{opacity:1}
+.navbar .in{position:relative;height:44px;max-width:560px;margin:0 auto;padding:0 10px;
+  display:flex;align-items:center;justify-content:center}
+.navbar .nt{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.016em;
+  opacity:0;transform:translateY(7px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.navbar.titled .nt{opacity:1;transform:none}
+/* The bar's own button: an icon-only gray circle, 44px to the finger. */
+.navbar .more{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:6px;width:32px;height:32px;border-radius:50%;
+  background:var(--fill);color:var(--fg);display:flex;align-items:center;justify-content:center;
+  transition:background-color .16s var(--ease-out),transform .1s var(--ease-out)}
+.navbar .more::before{content:"";position:absolute;inset:-6px}
+.navbar .more svg{width:18px;height:18px}
+@media (hover:hover){.navbar .more:hover{background:var(--fill-strong)}}
+.navbar .more:active{transform:scale(.97)}
+.navbar .more.due::after{content:"";position:absolute;top:-1px;right:-1px;width:9px;height:9px;
+  border-radius:50%;background:var(--warning);box-shadow:0 0 0 2px var(--canvas)}
+main{max-width:560px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top,0px) + 52px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 112px) max(16px,env(safe-area-inset-left,0px))}
+.big{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 4px 16px}
+/* The ellipsis needs overflow:hidden, and at line-height 1.1 that would cut
+   the descenders: the box reaches past the line, the margins take it back. */
+.big h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.032em;margin:-.1em 0 -.16em;padding:.1em 0 .16em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sync{font-size:13px;color:var(--muted);padding-bottom:4px;display:flex;align-items:center;gap:6px;flex:none}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+
+/* --- Grouped lists: Settings' inset groups. A card is a fill a step off the
+   page, no edge and no shadow; rows tint, never move. --- */
+/* Inset like the rows below it on both sides; a header's chip reaches the card's edge. */
+.shdr{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  margin:24px 0 8px;padding:0 16px;font-size:13px;line-height:1.4;min-height:18px}
+.shdr .t{font-weight:600;color:var(--muted)}
+.shdr h2{margin:0;font:inherit}
+.shdr .x{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* A header's own control is a gray chip; its hit area reaches 44px tall. The
+   negative margin keeps the header the height it has without one. */
+.shdr button.x{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;
+  margin:-8px -16px -4px 0;border-radius:999px;background:var(--fill);color:var(--fg);font-weight:500;
+  transition:background-color .16s var(--ease-out),transform .1s var(--ease-out)}
+.shdr button.x::before{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+.shdr button.x svg{color:var(--muted)}
+@media (hover:hover){.shdr button.x:hover{background:var(--fill-strong)}}
+.shdr button.x:active{transform:scale(.97)}
+.foot{font-size:13px;line-height:1.4;color:var(--muted);margin:8px 16px 0}
+.note{font-size:13px;line-height:1.4;color:var(--fg);background:var(--wash);
+  border-radius:var(--r-field);padding:12px 14px;margin:12px 0 0}
+.note b{font-weight:600}
+.card{background:var(--card);border-radius:var(--r-card);overflow:hidden}
+/* Inside a sheet a group is a grey inset list, never the brand. */
+.sheet .card,.sheet .tile{background:var(--group)}
+.cell{display:flex;align-items:center;gap:12px;min-height:44px;padding:9px 16px;
+  position:relative;width:100%;text-align:left;font-size:15px;line-height:1.35}
+.cell+.cell::before,.cell+.sw::before,.sw+.cell::before{content:"";position:absolute;top:0;left:16px;right:0;
+  border-top:1px solid var(--sep);z-index:2}
+.cell.block{display:block}
+/* Under heavy page zoom a row stacks rather than crushing its field to 0. */
+@media (max-width:300px){.cell{flex-wrap:wrap}.shdr{flex-wrap:wrap}.shdr button.x{margin-left:auto}}
+.cl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;letter-spacing:-.01em}
+.cv{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sub{font-size:13px;line-height:1.4;font-weight:400;color:var(--muted)}
+/* After .cv and .sub, so a value or a second line can be the error. */
+.err{color:var(--danger-ink)}
+/* 40 hex characters, selectable in one tap. Hex has no 0/O or 1/l to confuse,
+   so the one typeface reads it; tabular figures keep the columns. */
+.keyline{display:block;width:100%;color:var(--muted);word-break:break-all;
+  font:500 13px/1.55 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  -webkit-user-select:all;user-select:all}
+/* A pressable row on the page answers in the brand tint; inside a sheet's
+   grey group, in the grey's two depths. Never the brand inside a grey group. */
+button.cell{transition:background-color .16s var(--ease-out)}
+@media (hover:hover){button.cell:hover{background:var(--row-hover)}
+  .sheet button.cell:hover{background:var(--fill-strong)}}
+button.cell:active{background:var(--row-press)}
+.sheet button.cell:active{background:var(--fill-press)}
+.chev{width:16px;height:16px;color:var(--faint);margin-right:-4px}
+/* A row's own value field, inline as in Settings: body size, the caret only. */
+.cin{flex:1;min-width:3em;border:0;background:none;text-align:right;font-size:15px;line-height:1.35;
+  color:var(--fg);font-variant-numeric:tabular-nums;padding:0}
+.cin::placeholder{color:var(--faint)}
+.cin.left{text-align:left}
+/* Read-only values in the secondary colour. opacity:1 undoes iOS's own
+   faded disabled field, which in dark is dimmer than its unit. */
+.cin:disabled{color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:1}
+/* A row's badge: a wash tile with its glyph in ink. */
+.ico{width:28px;height:28px;border-radius:8px;flex:none;display:inline-flex;
+  align-items:center;justify-content:center;background:var(--wash);color:var(--fg)}
+.ico svg{width:16px;height:16px}
+.ico.s18{width:18px;height:18px;border-radius:5px}
+.ico.s18 svg{width:12px;height:12px;stroke-width:2.25}
+.shdr .ico{margin-right:8px}
+/* An empty card: a glyph, a title, and at most one sentence (design.md §7.11). */
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:32px 24px;margin:0;text-align:center;color:var(--muted)}
+.empty svg{width:28px;height:28px;color:var(--muted);margin-bottom:4px}
+.empty b{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.016em;color:var(--fg)}
+.empty span{font-size:13px;line-height:1.4;color:var(--muted);max-width:320px}
+
+/* --- Date navigator: a day, with the days either side --- */
+.datenav{display:flex;align-items:center;gap:6px;padding:6px 8px}
+/* Gray icon circles, 36px painted and 44px to the finger. */
+.arrow{position:relative;width:36px;height:36px;flex:none;border-radius:50%;background:var(--fill);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;
+  transition:background-color .16s var(--ease-out),transform .1s var(--ease-out),opacity .16s var(--ease-out)}
+.arrow::after{content:"";position:absolute;inset:-4px}
+.arrow svg{width:18px;height:18px}
+@media (hover:hover){.arrow:hover:not(:disabled){background:var(--fill-strong)}}
+.arrow:active:not(:disabled){transform:scale(.97)}
+.arrow:disabled{opacity:.4;cursor:default}
+.dlabel{flex:1;min-width:0;align-self:stretch;text-align:center;border-radius:999px;padding:6px 4px;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:background-color .16s var(--ease-out)}
+@media (hover:hover){.dlabel:hover{background:var(--fill)}}
+.dlabel:active{background:var(--fill)}
+.dlabel span{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.016em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlabel svg{color:var(--muted)}
+
+/* --- Segmented control: a pill trough, the chosen segment on a white thumb
+   that glides between them. --- */
+.seg{position:relative;display:flex;align-items:stretch;background:var(--track);border-radius:999px;padding:3px;
+  width:100%;height:32px;isolation:isolate}
+.seg .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:0;border-radius:999px;
+  background:var(--thumb);box-shadow:var(--shadow-chip);z-index:0;opacity:0;
+  transition:transform .4s var(--ease-standard),width .4s var(--ease-standard),opacity .16s var(--ease-out)}
+.seg.on .thumb{opacity:1}
+.seg button{position:relative;z-index:1;flex:1;min-width:0;border-radius:999px;padding:0 6px;
+  font-size:13px;line-height:1.4;font-weight:500;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .16s var(--ease-out),transform .1s var(--ease-out)}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-pressed="true"]{color:var(--fg);font-weight:600}
+
+/* --- Switch (iOS's). On is the brand, as in Plumy. --- */
+.tgl{width:51px;height:31px;flex:none;border-radius:999px;background:var(--track);
+  position:relative;transition:background-color .26s var(--ease-standard)}
+.tgl[aria-checked="true"]{background:var(--primary)}
+.tgl span{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;
+  background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);
+  transition:transform .26s var(--ease-standard)}
+.tgl[aria-checked="true"] span{transform:translateX(20px)}
+
+/* --- Stepper: a value tile beside a gray capsule in two halves --- */
+.stepper{display:flex;align-items:center;gap:10px;flex:none}
+.cnt,.stepper input{width:58px;height:32px;flex:none;border:0;border-radius:var(--r-field);background:var(--fill);
+  display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;
+  font:600 15px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--fg);
+  transition:box-shadow .15s,color .18s}
+.stepper input:focus{box-shadow:0 0 0 2px var(--mark)}
+/* The painted pill stays 32px; each half's hit area reaches 6px above and
+   below it, a 44px band clear of the next row. */
+.pm{display:flex;background:var(--fill);border-radius:999px;flex:none}
+.pm button{position:relative;width:44px;height:32px;display:flex;align-items:center;justify-content:center;
+  color:var(--fg);transition:background-color .12s,opacity .16s}
+.pm button:first-child{border-radius:999px 0 0 999px}
+.pm button:last-child{border-radius:0 999px 999px 0}
+.pm button::before{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+.pm button+button{box-shadow:inset 1px 0 0 var(--sep)}
+@media (hover:hover){.pm button:hover:not(:disabled){background:var(--fill-strong)}}
+.pm button:active:not(:disabled){background:var(--fill-strong)}
+.pm button:disabled{cursor:default}
+.pm button:disabled svg,.pm button.txt:disabled{opacity:.4}
+.pm button.txt{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.stepper.multi .pm button{width:39px}
+.stepper.multi .cnt{width:44px}
+/* Small phones: the row label keeps its space rather than an ellipsis. */
+@media (max-width:389px){
+  .stepper .cnt,.cell .stepper input{width:52px}
+  .pm button{width:40px}
+  .stepper.multi .cnt{width:38px}
+  .stepper.multi .pm button{width:34px}
+  .cell{gap:10px}
+}
+/* Page zoom (200% is 195px wide): the stepper drops under its label and spans the row. */
+@media (max-width:300px){.cell .stepper{flex:1 1 100%}.cell .stepper .pm{flex:1}.cell .stepper .pm button{flex:1;width:auto}}
+
+/* --- Tiles: a figure with its label, two to a row --- */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border-radius:var(--r-card);padding:12px 14px;min-width:0}
+.tile span{display:block;font-size:13px;color:var(--muted);margin-bottom:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile b{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.04em 0 .08em;margin:-.04em 0 -.08em}
+
+/* --- Search: the one search box, a pill with its own clear button --- */
+.search{position:relative;display:flex;align-items:center;height:36px;max-width:420px;
+  background:var(--fill);border-radius:999px;color:var(--muted)}
+.search>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search input{flex:1;min-width:0;width:100%;height:100%;border:0;background:none;border-radius:999px;
+  padding:0 38px;font-size:15px;font-weight:500;color:var(--fg);outline:none}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{box-shadow:0 0 0 2px var(--mark)}
+.search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;
+  background:var(--fill-strong);color:var(--muted);display:flex;align-items:center;justify-content:center}
+.search .clr::after{content:"";position:absolute;inset:-11px}
+.search .clr svg{width:12px;height:12px;stroke-width:2.5}
+/* Text entry is 16px below 768px and on touch, or iOS zooms into it. */
+@media (max-width:767px),(pointer:coarse){.cin,.search input,.stepper input{font-size:16px}}
+
+/* --- Buttons: four looks and no fifth (design.md §7.1). Capsules, no
+   shadow; a press is a scale. brand: the one primary action. gray: every
+   secondary and every cancel. ghost: text-like. red: destructive. --- */
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:36px;margin-top:14px;padding:0 22px;
+  border-radius:999px;background:var(--primary);color:var(--on-primary);
+  font-size:15px;line-height:1;font-weight:600;letter-spacing:-.015em;white-space:nowrap;text-align:center;
+  transition:background-color .16s var(--ease-out),color .16s var(--ease-out),transform .1s var(--ease-out),opacity .16s var(--ease-out)}
+.btn+.btn{margin-top:8px}
+.btn svg{width:16px;height:16px}
+@media (hover:hover){.btn:hover:not(:disabled){background:var(--primary-hover)}}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.gray{background:var(--fill);color:var(--fg)}
+@media (hover:hover){.btn.gray:hover:not(:disabled){background:var(--fill-strong)}}
+.btn.ghost{background:none;color:var(--muted)}
+@media (hover:hover){.btn.ghost:hover:not(:disabled){background:none;color:var(--fg)}}
+.btn.red{background:var(--danger-fill);color:#fff}
+@media (hover:hover){.btn.red:hover:not(:disabled){background:color-mix(in srgb,var(--danger-fill) 90%,#000)}}
+.btn span{overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+/* Text-like: a destructive action at the foot of a sheet. */
+.btn-text{height:36px;padding:0 4px;font:600 15px/1 var(--sans);letter-spacing:-.015em;color:var(--link);white-space:nowrap}
+.btn-text.danger{color:var(--danger-ink)}
+@media (hover:hover){.btn-text:hover{text-decoration:underline}}
+/* An icon-only gray circle; 44px to the finger. */
+.mini{position:relative;width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;
+  color:var(--fg);background:var(--fill);border-radius:50%;transition:background-color .16s var(--ease-out),transform .1s var(--ease-out)}
+.mini::after{content:"";position:absolute;inset:-8px}
+.mini svg{width:16px;height:16px}
+@media (hover:hover){.mini:hover{background:var(--fill-strong)}}
+.mini:active{transform:scale(.97)}
+
+/* --- Swipe-to-delete rows. Every gesture has a tap path: the row opens an
+   editor, and Delete is at its foot too. --- */
+.sw{position:relative;overflow:hidden;touch-action:pan-y}
+/* A held row opens its menu, not the text-selection callout. */
+.sw.hold{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sw+.sw::before{content:"";position:absolute;top:0;left:16px;right:0;z-index:2;
+  border-top:1px solid var(--sep)}
+/* Hidden until a swipe starts: a row of fractional height lets the red edge
+   bleed past the row covering it, and a hidden button leaves the tab order. */
+.sw-act{position:absolute;top:0;right:0;bottom:0;width:96px;background:var(--danger-fill);color:#fff;
+  font-size:15px;font-weight:600;letter-spacing:-.015em;display:flex;align-items:center;justify-content:center;visibility:hidden}
+.sw.reveal .sw-act{visibility:visible}
+.sw-act:active{filter:brightness(.88)}
+.sw-in{position:relative;z-index:1;background:var(--card);
+  transition:transform .3s var(--ease-standard);will-change:transform}
+.sheet .sw-in{background:var(--group)}
+.sw-in>.cell::before{display:none}
+
+/* --- Tab bar: floating glass chrome. The current tab wears the brand. --- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--glass);
+  -webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);
+  box-shadow:inset 0 .5px 0 var(--sep);
+  padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+/* One equal column per tab, however many the app has. */
+.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.tabbar button{position:relative;padding:7px 0 5px;color:var(--muted);font-size:11px;line-height:1.33;font-weight:500;
+  letter-spacing:.01em;display:flex;flex-direction:column;align-items:center;gap:3px;
+  transition:color .16s var(--ease-out)}
+.tabbar button[aria-current="page"]{color:var(--brand-ink);font-weight:600}
+.tabbar button[aria-current="page"] svg{stroke-width:2.25}
+.tabbar svg{width:24px;height:24px}
+.tabbar button.due::after{content:"";position:absolute;top:5px;left:calc(50% + 8px);width:8px;height:8px;
+  border-radius:50%;background:var(--warning);box-shadow:0 0 0 2px var(--popover)}
+/* Compact height (a phone in landscape): the bar goes inline and the large
+   title steps aside, as on iOS. */
+@media (orientation:landscape) and (max-height:500px){.big{display:none}.tabbar button{flex-direction:row;justify-content:center;gap:6px;padding:5px 0}.tabbar svg{width:20px;height:20px;order:-2}.tabbar button.due::after{position:static;flex:none;order:-1;align-self:flex-start;margin:-2px -3px 0 -11px}main{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}}
+
+/* --- Overlays: menus are glass, dialogs and sheets opaque (design.md §4.3) --- */
+.ov{position:fixed;inset:0;z-index:60;display:flex}
+.ov-back{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .3s var(--ease-out)}
+.ov-back.clear{background:transparent;transition:none}
+/* A context menu (press and hold) dims and blurs what is behind it, as iOS does. */
+.ov-back.dim{background:rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .2s var(--ease-out)}
+.ov.in .ov-back{opacity:1}
+/* Dismissing is a fade, and the page answers taps at once. */
+.ov.out,.ov.out *{pointer-events:none!important}
+
+/* Alert: centred everywhere, an opaque card with two capsules. */
+.alert-ov{align-items:center;justify-content:center;padding:24px}
+.alert{position:relative;width:min(320px,100%);border-radius:var(--r-panel);background:var(--popover);
+  box-shadow:var(--shadow-elevated);padding:20px;text-align:left;
+  opacity:0;transform:scale(.96);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.alert-ov.in .alert{opacity:1;transform:scale(1)}
+.alert-ov.out .alert{transform:scale(1);transition:opacity .2s var(--ease-out)}
+.alert-head b{display:block;font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.016em}
+.alert-head p{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+/* Two equal capsules, gray left and primary right; stacked, the answer on top. */
+.alert-acts{display:flex;gap:8px;margin-top:18px}
+.alert-acts .btn{flex:1 1 0;min-width:0;margin:0;padding:0 14px;overflow:hidden;text-overflow:ellipsis}
+.alert-acts.stack{flex-direction:column-reverse}
+.alert-acts.stack .btn{flex:none;width:100%}
+
+/* Menu: the glass surface, inset rows with a 42px gutter for the chosen
+   option's dot. A menu of actions runs its rows flush. */
+.menu-ov{pointer-events:none}
+.menu-ov .ov-back{pointer-events:auto}
+.menu{position:absolute;min-width:min(210px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px));
+  padding:5px;border-radius:var(--r-card);overflow:hidden auto;max-height:min(440px,calc(100vh - 40px));
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) transparent;
+  background:var(--glass);-webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);
+  box-shadow:var(--shadow-menu);pointer-events:auto;
+  opacity:0;transform:scale(.96);transition:opacity .16s var(--ease-out),transform .2s var(--ease-out)}
+.menu.in{opacity:1;transform:scale(1)}
+.menu-ov.out .menu{opacity:0;transform:scale(1);transition:opacity .16s var(--ease-out)}
+.mi{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:36px;
+  padding:9px 11px 9px 42px;border-radius:var(--r-sm);font-size:13px;line-height:1.3;text-align:left;color:var(--fg);
+  transition:background-color .12s var(--ease-out)}
+.mi.flush{padding-left:11px}
+@media (hover:hover){.mi:hover:not(:disabled){background:var(--fill)}}
+.mi:active:not(:disabled),.mi:focus-visible{background:var(--fill);outline:none;box-shadow:none}
+.mi .ind{position:absolute;left:11px;top:0;bottom:0;width:19px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.mi .ind .dot,.mi .ind i{width:7px;height:7px;border-radius:50%;background:var(--fg)}
+.mi[aria-checked="true"]{font-weight:500}
+.mi .lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* A choice's detail, or why it is not available yet. */
+.mi .lab small{display:block;font-size:12px;line-height:1.4;font-weight:400;color:var(--muted);white-space:normal;margin-top:1px}
+.mi>svg{width:16px;height:16px;color:var(--muted)}
+.mi.dest,.mi.dest>svg{color:var(--danger-ink)}
+.mi:disabled{color:var(--faint);cursor:default}
+.mi:disabled .lab small{color:var(--faint)}
+.menu-title{padding:9px 11px 4px;font-size:11px;line-height:1.33;font-weight:600;letter-spacing:.01em;color:var(--muted);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-sep{height:1px;background:var(--sep);margin:5px 0}
+
+/* Sheets: docked to the foot on a phone, a centred dialog with room. A fixed
+   head and foot over a scrolling body, never taller than the screen. The
+   title sits top left; the footer holds the answer, gray then the brand; the
+   X appears only where nothing else closes. */
+.sheet-ov{align-items:flex-end;justify-content:center}
+.sheet{position:relative;width:100%;max-width:560px;background:var(--popover);
+  border-radius:var(--r-panel) var(--r-panel) 0 0;box-shadow:var(--shadow-elevated);
+  display:flex;flex-direction:column;
+  max-height:calc(100% - env(safe-area-inset-top,0px) - 12px);
+  transform:translateY(100%);transition:transform .3s var(--ease-standard);will-change:transform}
+.sheet.tall{height:calc(100% - env(safe-area-inset-top,0px) - 12px)}
+.sheet-ov.in .sheet{transform:translateY(0)}
+.grab-zone{padding-top:7px;touch-action:none;cursor:grab;flex:none}
+.grab{width:36px;height:5px;border-radius:999px;background:var(--track);margin:0 auto}
+.sheet-head{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;flex:none;
+  padding:6px max(20px,env(safe-area-inset-right,0px)) 8px max(20px,env(safe-area-inset-left,0px));touch-action:none}
+/* The hairline appears once the body scrolls under the head. */
+.sheet-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.5px;
+  background:var(--sep);opacity:0;transition:opacity .2s var(--ease-out)}
+.sheet-head.edge::after{opacity:1}
+.sheet-head h2{flex:1;min-width:0;margin:0;font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.016em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-x{position:relative;width:30px;height:30px;border-radius:50%;flex:none;background:var(--fill);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;transition:background-color .16s var(--ease-out),transform .1s var(--ease-out)}
+.sheet-x::after{content:"";position:absolute;inset:-7px}
+.sheet-x svg{width:16px;height:16px}
+@media (hover:hover){.sheet-x:hover{background:var(--fill-strong)}}
+.sheet-x:active{transform:scale(.97)}
+.sheet-body{padding:4px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(20px,env(safe-area-inset-left,0px));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) transparent}
+.sheet.has-foot .sheet-body{padding-bottom:16px}
+/* Two equal capsules, gray left and primary right; a destructive action is
+   red text at the far left. */
+.sheet-foot{display:flex;align-items:center;gap:8px;flex:none;
+  padding:12px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(20px,env(safe-area-inset-left,0px))}
+.sheet-foot .btn{flex:1 1 0;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis}
+.sheet-foot .btn-text{margin-right:auto;flex:none}
+@media (min-width:750px){
+  .sheet-ov{align-items:center;padding:24px}
+  .sheet{width:min(560px,calc(100vw - 48px));max-height:86vh;border-radius:var(--r-panel);
+    opacity:0;transform:scale(.98);transition:transform .3s var(--ease-standard),opacity .2s var(--ease-out)}
+  .sheet.tall{height:86vh}
+  .sheet-ov.in .sheet{opacity:1;transform:none}
+  .grab-zone{display:none}
+  .sheet-head{padding-top:14px;touch-action:auto}
+  .sheet-body{padding-bottom:20px}
+  .sheet-foot{padding-bottom:16px}
+}
+@media (max-width:359px){
+  .sheet-head,.sheet-body,.sheet-foot{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+
+/* --- Date picker (UIDatePicker .inline): a month grid, and wheels for the
+   month and year behind its title. --- */
+.cal{-webkit-user-select:none;user-select:none}
+.cal-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 12px}
+.cal-title{display:flex;align-items:center;gap:6px;padding:6px 10px;margin-left:-10px;border-radius:999px;
+  font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.016em;transition:background-color .16s var(--ease-out)}
+@media (hover:hover){.cal-title:hover{background:var(--fill)}}
+.cal-title:active{background:var(--fill)}
+.cal-title svg{width:16px;height:16px;color:var(--muted);transition:transform .3s var(--ease-standard)}
+.cal.picking .cal-title{color:var(--brand-ink)}
+.cal.picking .cal-title svg{transform:rotate(180deg)}
+.cal.picking .cal-nav{visibility:hidden}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{position:relative;width:36px;height:36px;border-radius:50%;background:var(--fill);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;
+  transition:background-color .16s var(--ease-out),transform .1s var(--ease-out),opacity .16s var(--ease-out)}
+.cal-nav button::after{content:"";position:absolute;inset:-4px}
+.cal-nav button svg{width:18px;height:18px}
+@media (hover:hover){.cal-nav button:hover:not(:disabled){background:var(--fill-strong)}}
+.cal-nav button:active:not(:disabled){transform:scale(.97)}
+.cal-nav button:disabled{opacity:.4;cursor:default}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
+.cal-dow i{font-size:11px;line-height:1.33;font-weight:600;letter-spacing:.01em;color:var(--muted);text-align:center;font-style:normal}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0}
+.cal-grid.slide-l{animation:sl .3s var(--ease-standard)}
+.cal-grid.slide-r{animation:sr .3s var(--ease-standard)}
+@keyframes sl{from{opacity:.2;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes sr{from{opacity:.2;transform:translateX(-16px)}to{opacity:1;transform:none}}
+/* At most 44px wide, so the selection stays a circle on wide phones. */
+.cal-grid>*{position:relative;width:min(100%,44px);aspect-ratio:1;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;font-weight:400;
+  font-variant-numeric:tabular-nums;margin:0 auto;
+  transition:background-color .2s var(--ease-out),color .16s var(--ease-out),transform .1s var(--ease-out)}
+.cal-grid .pad{visibility:hidden}
+.cal-grid .dim{color:var(--faint)}
+.cal-grid .now{color:var(--brand-ink);font-weight:600}
+.cal-grid .now.dim{color:var(--faint)}
+.cal-grid .sel{background:var(--primary);color:var(--on-primary);font-weight:600}
+@media (hover:hover){.cal-grid button:not(:disabled):not(.sel):hover{background:var(--fill)}}
+.cal-grid button:not(:disabled):active{transform:scale(.97)}
+.cal-grid em{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--mark)}
+.cal-grid .sel em{background:var(--on-primary)}
+.cal-wheels{display:none;grid-template-columns:1.4fr 1fr;position:relative;align-items:center}
+.cal.picking .cal-wheels{display:grid}
+.cal.picking .cal-dow,.cal.picking .cal-grid{display:none}
+/* Wheel (UIPickerView) */
+.wheels{position:relative}
+.wheels::before{content:"";position:absolute;left:0;right:0;top:50%;height:36px;
+  transform:translateY(-50%);border-radius:var(--r-sm);background:var(--fill);pointer-events:none}
+.wheel{height:180px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:72px 0;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative;
+  -webkit-mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);
+  mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent)}
+/* Hidden, not styled: older iOS Safari ignores scrollbar-width. */
+.wheel::-webkit-scrollbar{display:none}
+.wheel i{display:flex;align-items:center;justify-content:center;height:36px;
+  scroll-snap-align:center;font-size:17px;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;
+  transition:color .16s var(--ease-out),opacity .16s var(--ease-out);opacity:.6}
+.wheel i.on{color:var(--fg);opacity:1;font-weight:600}
+.wheel i.off{opacity:.3}
+
+/* --- Toast: what just happened, at the foot above the tab bar, on glass.
+   width:max-content, or left:50% leaves it half the screen to grow into and
+   a short sentence wraps. --- */
+.hud{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + var(--tabbar-h) + 12px);z-index:80;
+  display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:var(--r-card);
+  background:var(--glass);-webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);
+  box-shadow:var(--shadow-menu);color:var(--fg);
+  opacity:0;transform:translate(-50%,8px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);pointer-events:none}
+.hud.in{opacity:1;transform:translate(-50%,0)}
+.hud svg{flex:none;width:16px;height:16px}
+.hud .ok{color:var(--success)}
+.hud .warn{color:var(--danger)}
+.hud span{font-size:15px;line-height:1.35;font-weight:500;min-width:0}
+.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Reduced motion: fades stay, movement goes. Spinners keep spinning. */
+@media (prefers-reduced-motion:reduce){
+  .sheet,.alert,.menu,.hud{transition:opacity .2s linear!important}
+  .sheet{transform:none;opacity:0}
+  .sheet-ov.in .sheet{opacity:1}
+  .alert,.alert-ov.in .alert,.menu,.menu.in{transform:none}
+  .hud,.hud.in{transform:translate(-50%,0)}
+  .ov-back,.seg .thumb,.sw-in,.tgl,.tgl span,.cal-title svg{transition:none!important}
+  .navbar .nt{transform:none;transition:opacity .2s linear}
+  .cal-grid.slide-l,.cal-grid.slide-r{animation:none}
+}
+}</style>
+<!-- /kit -->
+<style>
+/* Plus Jakarta Sans, self-hosted so the installed app opens with no signal.
+   One variable file per subset covers every weight. Licence: fonts/OFL.txt. */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(fonts/plus-jakarta-sans-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(fonts/plus-jakarta-sans-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ==========================================================================
+   Ebb on the kit (the block above, from ../kit): Plumy's language with a deep
+   cyan, water, in the place of Plumy's yellow (design.md §2.4). Below is only
+   what is Ebb's own; a rule here wins over the kit's.
+   ========================================================================== */
+:root{
+  --brand:#0e7490;
+  /* The kit's default lift reads 4.2:1 on the dark Mac's popover (#3a3a3c); this, 5.3:1. */
+  --brand-night:#5bbfd3;
+  /* Two series in every chart. Output is the story, in the brand; intake is its
+     context, in ink: the brand is the only accent and the status hues are taken.
+     A mid grey sat at the brand's lightness (dataviz check: ΔE 9 to normal eyes,
+     4 to protan ones); ink 85% over the card clears 17 on every surface, both themes. */
+  --out:var(--primary);
+  --in:color-mix(in srgb,var(--fg) 85%,var(--card));
+  --src-b:color-mix(in srgb,var(--out) 45%,var(--card));
+  --src-c:#a1a1aa;
+}
+/* On black the brand fill reads 3.2:1 as a mark; the series takes a lifted step. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--out:#2aa3bf;--src-c:#636366}}
+:root[data-theme="dark"]{--out:#2aa3bf;--src-c:#636366}
+
+/* Roots and scrollers the kit cannot know by name (touch-action, ../CLAUDE.md "Fix once"). */
+#ui,#onb,.onb-body{touch-action:manipulation}
+
+/* ---------- chrome ---------- */
+/* The bar's button is the page's one action, Add entry: the brand fill. */
+.navbar .more.add{background:var(--primary);color:var(--on-primary)}
+@media (hover:hover){.navbar .more.add:hover{background:var(--primary-hover)}}
+/* The clip's status beside the large title; it opens the clip. */
+.devchip{position:relative;display:flex;align-items:center;gap:6px;height:28px;padding:0 11px;margin-bottom:3px;flex:none;
+  border-radius:999px;background:var(--fill);font-size:13px;font-weight:500;color:var(--fg);white-space:nowrap;
+  transition:background-color .16s var(--ease-out),transform .1s var(--ease-out)}
+.devchip::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.devchip i{width:7px;height:7px;border-radius:50%;background:var(--success)}
+.devchip.off i{background:var(--faint)}
+@media (hover:hover){.devchip:hover{background:var(--fill-strong)}}
+.devchip:active{transform:scale(.97)}
+.mt{margin-top:10px}
+/* A row's title and second line ellipsise on their own. */
+.cl .ln,.cl .sub{display:block;overflow:hidden;text-overflow:ellipsis}
+.cell.tall{min-height:58px}
+.cell.dest .cl{color:var(--danger-ink)}
+/* Big standalone figures keep proportional digits; tabular only where columns align. */
+.fig b,.tile b,.cap b{font-variant-numeric:normal}
+.tile>small{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:2px}
+.tile b small,.fig b small,.cap b small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:3px}
+.empty .btn{width:auto;margin-top:12px}
+.foot b{font-weight:600;color:var(--fg)}
+
+/* ---------- Today: the day's figures and its timeline ---------- */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 2px}
+.fig>span{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.4;color:var(--muted);white-space:nowrap}
+.fig b{display:block;margin-top:2px;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.fig em{display:block;font-style:normal;font-size:12px;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.key{width:10px;height:10px;border-radius:3px;flex:none;background:var(--out)}
+.key.in{background:var(--in)}
+@media (max-width:359px){.fig b{font-size:19px}.figs{gap:6px;padding-left:14px;padding-right:14px}}
+
+/* ---------- charts (dataviz: thin marks, hairline grid, one axis) ---------- */
+.plot{position:relative;padding:8px 12px 0;border-radius:var(--r-card)}
+.plot:focus-visible{outline-offset:-2px;box-shadow:none}
+.plot>svg{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none}
+.plot .gl,.plot .base{stroke:var(--sep);stroke-width:1}
+.plot .ax{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.plot .bo{fill:var(--out)}
+.plot .bi{fill:var(--in)}
+.plot .li{fill:none;stroke:var(--in);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.plot .pi{fill:var(--in);stroke:var(--surf,var(--card));stroke-width:2}
+.plot .win{fill:var(--wash)}
+.plot .mk{stroke:var(--fg);stroke-width:1;opacity:.45}
+.plot .lim{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+.plot .nowl{stroke:var(--fg);stroke-width:1;opacity:.5}
+.plot .gi{fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.plot .miss{fill:none;stroke:var(--muted);stroke-width:1.5}
+.plot .xh{stroke:var(--fg);stroke-width:1;opacity:0;pointer-events:none}
+.plot .hit{fill:transparent;cursor:pointer}
+.plot .has-sel .bo:not(.on),.plot .has-sel .bi:not(.on),.plot .has-sel .pi:not(.on){opacity:.4}
+.sheet .plot{--surf:var(--group)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 16px 12px;font-size:12px;line-height:1.4;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:10px;height:10px;border-radius:3px;flex:none;background:var(--out)}
+.legend i.in{background:var(--in)}
+.legend i.ln{width:14px;height:2px;border-radius:1px;background:var(--in)}
+.legend i.win{background:var(--wash)}
+.legend i.lim{width:14px;height:0;border-radius:0;background:none;border-top:1.5px dashed var(--muted)}
+.legend i.mk{width:1px;height:12px;border-radius:0;background:var(--fg);opacity:.5}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px 0}
+.cap b{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.cap span{font-size:13px;line-height:1.4;color:var(--muted);text-align:right}
+/* The tooltip: values lead, labels follow, every series at that point. */
+.tip{position:absolute;z-index:5;top:8px;left:0;min-width:128px;max-width:230px;padding:8px 10px;border-radius:var(--r-sm);
+  background:var(--glass);-webkit-backdrop-filter:blur(40px) saturate(1.8);backdrop-filter:blur(40px) saturate(1.8);
+  box-shadow:var(--shadow-menu);font-size:12px;line-height:1.45;color:var(--muted);pointer-events:none;
+  opacity:0;transition:opacity .12s var(--ease-out)}
+.tip.in{opacity:1}
+.tip .h{color:var(--fg);font-weight:600;font-size:13px;margin-bottom:2px;white-space:nowrap}
+.tip .r{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tip .r i{width:10px;height:2px;border-radius:1px;flex:none;background:var(--out)}
+.tip .r i.in{background:var(--in)}
+.tip .r i.no{background:none}
+.tip .r strong{margin-left:auto;padding-left:12px;color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- meters, chips, badges ---------- */
+.meter{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.meter span{display:block;height:100%;border-radius:999px;background:var(--in);transition:width .5s var(--ease-standard)}
+.meter.brand span{background:var(--primary)}
+.near .meter span{background:var(--warning)}
+.over .meter span{background:var(--danger)}
+.mtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mtop b{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.016em;white-space:nowrap}
+.over .mtop b{color:var(--danger-ink)}
+.mtop .sub{text-align:right}
+.resp{font-size:15px;line-height:1.45}
+.resp b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;flex:none;
+  background:var(--fill);color:var(--fg);font-size:13px;font-weight:500;white-space:nowrap;
+  transition:background-color .16s var(--ease-out),transform .1s var(--ease-out),box-shadow .16s var(--ease-out)}
+.chip::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+.chip svg{width:16px;height:16px}
+.chip small{font-size:12px;color:var(--muted);font-weight:400}
+@media (hover:hover){.chip:hover{background:var(--fill-strong)}}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"],.chip.on{background:var(--chip-on);color:var(--chip-on-ink);box-shadow:inset 0 0 0 1px var(--mark)}
+@media (hover:hover){.chip[aria-pressed="true"]:hover,.chip.on:hover{background:var(--chip-on-hover)}}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:999px;font-size:11px;line-height:1.33;font-weight:500;white-space:nowrap;flex:none}
+.badge.ok{background:var(--success-tint);color:var(--success-ink)}
+.badge.neutral{background:var(--fill);color:var(--muted)}
+.badge.info{background:var(--info-tint);color:var(--info-ink)}
+.badge i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:var(--wash);color:var(--fg);font-size:15px;font-weight:600;letter-spacing:-.01em}
+/* Highlights: a line of plain words per finding. */
+.ins .cell{align-items:flex-start;padding-top:12px;padding-bottom:12px}
+.ins .ico{margin-top:1px}
+.txt{flex:1;min-width:0;font-size:15px;line-height:1.45}
+.txt b{font-weight:600}
+/* Day by day: two figures stacked at the right. */
+.cv2{text-align:right;font-size:13px;line-height:1.35;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cv2 b{font-size:15px;font-weight:600;color:var(--fg)}
+/* How it was recorded: one whole, split three ways, the names and shares beside it. */
+.split{display:flex;gap:2px;height:8px;margin:16px 16px 6px;border-radius:999px;overflow:hidden}
+.split i{height:100%;min-width:2px}
+.sw8{width:10px;height:10px;border-radius:3px;flex:none}
+
+/* ---------- the entry sheet ---------- */
+.lbl{font-size:13px;font-weight:600;color:var(--muted);margin:18px 4px 8px}
+.lbl:first-child{margin-top:6px}
+.amt{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 0 4px}
+.rb{position:relative;width:44px;height:44px;border-radius:50%;flex:none;background:var(--fill);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;transition:background-color .16s var(--ease-out),transform .1s var(--ease-out)}
+.rb svg{width:20px;height:20px}
+@media (hover:hover){.rb:hover{background:var(--fill-strong)}}
+.rb:active{transform:scale(.97)}
+.amt .v{display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:150px}
+.amt input{border:0;background:none;padding:0 2px;border-radius:8px;text-align:center;width:4ch;
+  font:700 34px/1.15 var(--sans);letter-spacing:-.032em;color:var(--fg);font-variant-numeric:tabular-nums}
+.amt input:focus{box-shadow:0 0 0 2px var(--mark)}
+.amt .u{font-size:17px;font-weight:600;color:var(--muted)}
+.hint{font-size:13px;line-height:1.4;color:var(--muted);text-align:center;margin:6px 8px 0}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.size{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border-radius:var(--r-field);
+  background:var(--fill);transition:background-color .16s var(--ease-out),transform .1s var(--ease-out),box-shadow .16s var(--ease-out)}
+.size b{font-size:15px;font-weight:600}
+.size span{font-size:12px;color:var(--muted)}
+.size svg{color:var(--muted)}
+@media (hover:hover){.size:hover{background:var(--fill-strong)}}
+.size:active{transform:scale(.97)}
+.size[aria-pressed="true"]{background:var(--chip-on);box-shadow:inset 0 0 0 1px var(--mark)}
+.size[aria-pressed="true"] svg{color:var(--brand-ink)}
+.timer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 0 6px}
+.timer b{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+.timer span{font-size:13px;color:var(--muted)}
+.timer .btn{width:auto;min-width:140px;margin-top:10px}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease-standard)}
+.fold.open{grid-template-rows:1fr}
+.fold>div{overflow:hidden;min-height:0}
+.seg.sm{width:120px;flex:none}
+.seg.md{width:150px;flex:none}
+.wheels.tw{display:grid;grid-template-columns:1fr 1fr 1fr;margin:2px 10px 10px}
+.cin.note{font-size:15px}
+.who{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-field);background:var(--group);margin-top:14px}
+.who .txt{font-size:13px;line-height:1.4;color:var(--muted)}
+.who .txt b{display:block;color:var(--fg);font-size:15px;font-weight:600}
+.who .btn{width:auto;margin:0;flex:none;padding:0 16px}
+
+/* ---------- fields ---------- */
+.fld{display:block;margin:0 0 16px}
+.fld>span{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:0 4px 6px}
+.fld input{width:100%;height:42px;border:0;border-radius:var(--r-field);background:var(--fill);padding:0 13px;
+  font-size:15px;font-weight:500;color:var(--fg);outline:none;transition:box-shadow .15s}
+.fld input::placeholder{color:var(--faint);font-weight:400}
+.fld input:focus{box-shadow:0 0 0 2px var(--mark)}
+.fld small{display:block;font-size:12px;color:var(--muted);margin:6px 4px 0}
+@media (max-width:767px),(pointer:coarse){.fld input,.cin.note{font-size:16px}}
+
+/* ---------- onboarding: one question a screen ---------- */
+.onb{position:fixed;inset:0;z-index:50;background:var(--canvas);display:flex;flex-direction:column}
+.onb-top{flex:none;padding-top:env(safe-area-inset-top,0px)}
+.onb-top .in{height:52px;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:14px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.onb-top .mini{width:32px;height:32px}
+.onb-top .btn-text{color:var(--muted);font-weight:500;padding:0 6px}
+.prog{flex:1;height:6px;border-radius:999px;background:var(--track);overflow:hidden}
+.prog span{display:block;height:100%;border-radius:999px;background:var(--primary);transition:width .4s var(--ease-standard)}
+.onb-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) transparent}
+.onb-in{max-width:520px;margin:0 auto;padding:4px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px))}
+.onb-foot{flex:none;padding:10px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(20px,env(safe-area-inset-left,0px))}
+.onb-foot .in{max-width:520px;margin:0 auto}
+.onb-foot .btn:first-child{margin-top:0}
+.onb-foot:empty{display:none}
+.q{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.024em;margin:14px 4px 8px}
+.qs{font-size:15px;line-height:1.5;color:var(--muted);margin:0 4px 22px}
+.opt{min-height:52px}
+.opt .cl,.opt .cl .sub{white-space:normal}
+.opt .ico{width:32px;height:32px;border-radius:9px}
+.opt .ico svg{width:18px;height:18px}
+.radio{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  color:transparent;box-shadow:inset 0 0 0 1.5px var(--faint);transition:background-color .2s var(--ease-out),box-shadow .2s,color .16s}
+.radio svg{width:14px;height:14px;stroke-width:3}
+.opt[aria-checked="true"] .radio{background:var(--primary);box-shadow:none;color:var(--on-primary)}
+.hello{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 4px 6px}
+.logo{width:96px;height:96px;flex:none}
+.logo .bg{fill:var(--primary)}
+.logo .lvl{fill:color-mix(in srgb,var(--primary) 42%,#fff)}
+.hello h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.032em;margin:18px 0 8px}
+.hello p{font-size:15px;line-height:1.5;color:var(--muted);max-width:320px;margin:0}
+.feats{margin-top:28px;text-align:left}
+.feats .cell{align-items:flex-start;padding-top:12px;padding-bottom:12px}
+.feats .txt{font-size:15px}
+.feats .txt span{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.fine{font-size:12px;line-height:1.4;color:var(--muted);text-align:center;margin:12px 8px 0}
+
+/* ---------- the clip: art, pairing ---------- */
+.dev-art{display:block;width:210px;height:auto;margin:0 auto}
+.dev-art .ln{fill:none;stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dev-art .clip{fill:var(--primary)}
+.dev-art .beam{fill:var(--primary);opacity:.16}
+.dev-art .water{fill:none;stroke:var(--out);stroke-width:2;stroke-linecap:round;opacity:.7}
+.pair{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 4px}
+.pair h2{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:18px 0 6px}
+.pair p{font-size:15px;line-height:1.5;color:var(--muted);margin:0;max-width:340px}
+.pair .btn{max-width:360px}
+.pair .card{width:100%;margin-top:20px;text-align:left}
+.steps{list-style:none;margin:18px 0 0;padding:0;width:100%;text-align:left}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;padding:7px 4px}
+.steps li b{width:24px;height:24px;border-radius:50%;flex:none;background:var(--wash);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.radar{position:relative;width:140px;height:140px;margin:10px auto 0}
+.radar i{position:absolute;inset:0;border-radius:50%;background:var(--primary);animation:ping 2.4s var(--ease-out) infinite}
+.radar i:nth-child(1){transform:scale(.55);opacity:.2}
+.radar i:nth-child(2){transform:scale(.78);opacity:.11;animation-delay:.8s}
+.radar i:nth-child(3){transform:scale(1);opacity:.05;animation-delay:1.6s}
+.radar b{position:absolute;inset:44px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center}
+.radar b svg{width:24px;height:24px}
+@keyframes ping{0%{transform:scale(.4);opacity:.3}100%{transform:scale(1);opacity:0}}
+.bigok{width:72px;height:72px;border-radius:50%;background:var(--success-tint);color:var(--success-ink);display:flex;align-items:center;justify-content:center;margin-top:12px}
+.bigok svg{width:36px;height:36px;stroke-width:2.4}
+.spin-lg{width:36px;height:36px;margin:26px auto 4px;color:var(--brand-ink)}
+.cal-meter{width:100%;max-width:300px;margin:22px auto 4px}
+.promo{display:flex;gap:14px;align-items:center;padding:14px 16px 2px}
+.promo .dev-art{width:104px;margin:0;flex:none}
+.promo .txt{font-size:13px;line-height:1.4;color:var(--muted)}
+.promo .txt b{display:block;font-size:15px;color:var(--fg);margin-bottom:2px}
+.promo+.btn{width:calc(100% - 32px);margin:12px 16px 16px}
+
+/* ---------- the report ---------- */
+.rep{padding:16px}
+.rep h3{margin:0;font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.016em}
+.rep .meta{font-size:13px;line-height:1.5;color:var(--muted);margin-top:4px}
+.rep .plot{padding:10px 0 0}
+.rep .legend{padding:6px 0 4px}
+.rep table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:10px}
+.rep th{font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--muted);text-align:right;padding:0 0 6px;border-bottom:1px solid var(--sep)}
+.rep td{padding:7px 0;text-align:right;border-bottom:1px solid var(--sep);white-space:nowrap}
+.rep tr:last-child td{border-bottom:0}
+.rep th:first-child,.rep td:first-child{text-align:left}
+.rep .sum{font-size:13px;line-height:1.55;margin-top:12px}
+.rep .sum b{font-weight:600}
+
+@media (prefers-reduced-motion:reduce){
+  .radar i{animation:none}
+  .meter span,.prog span,.fold,.tip{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="navbar" id="navbar"><div class="in">
+  <span class="nt" id="navTitle">Today</span>
+  <button class="more add" id="addBtn" type="button" aria-label="Add entry">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+  </button>
+</div></div>
+
+<main>
+  <div class="big" id="big">
+    <h1 id="title">Today</h1>
+    <button class="devchip hidden" id="devChip" type="button"><i></i><span>Ebb Clip</span></button>
+  </div>
+
+  <!-- ================= Today ================= -->
+  <section id="v-today">
+    <div class="card"><div class="datenav">
+      <button class="arrow" id="prevDay" type="button" aria-label="Previous day">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="dlabel" id="dateBtn" type="button">
+        <span id="dateLabel"></span>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+        <span class="sr">, choose a date</span>
+      </button>
+      <button class="arrow" id="nextDay" type="button" aria-label="Next day">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div></div>
+    <div class="card mt" id="sumCard"></div>
+    <div id="medBox"></div>
+    <div id="limitBox"></div>
+    <div id="promoBox"></div>
+    <div class="shdr"><h2 class="t">Entries</h2><button class="x" id="addChip" type="button">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add</button></div>
+    <div class="card" id="entryList"></div>
+  </section>
+
+  <!-- ================= Trends ================= -->
+  <section id="v-trends" class="hidden">
+    <div class="seg wide" id="range" role="group" aria-label="Period"><span class="thumb"></span><button type="button" data-r="7" aria-pressed="true">7 days</button><button type="button" data-r="30" aria-pressed="false">30 days</button><button type="button" data-r="90" aria-pressed="false">90 days</button></div>
+    <div id="trendBody"></div>
+  </section>
+
+  <!-- ================= Care team ================= -->
+  <section id="v-care" class="hidden"></section>
+
+  <!-- ================= Settings ================= -->
+  <section id="v-settings" class="hidden"></section>
+</main>
+
+<div class="tabbar"><div class="in">
+  <button type="button" data-tab="today" aria-current="page">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+    Today</button>
+  <button type="button" data-tab="trends">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+    Trends</button>
+  <button type="button" data-tab="care">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+    Care team</button>
+  <button type="button" data-tab="settings">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+    Settings</button>
+</div></div>
+
+<div id="onb" class="onb hidden" role="dialog" aria-modal="true" aria-label="Set up Ebb">
+  <div class="onb-top"><div class="in"></div></div>
+  <div class="onb-body"><div class="onb-in"></div></div>
+  <div class="onb-foot"></div>
+</div>
+<div id="ui"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden" tabindex="-1" aria-hidden="true">
+
+<script>
+"use strict";
+/* ==========================================================================
+   Ebb: fluid in and urine out, recorded by a clip under the toilet seat or by
+   hand, tracked day by day and sent to the care team. A class prototype: the
+   clip, the watch and the sending are simulated, and everything stays in this
+   browser (localStorage, with export and import).
+   ========================================================================== */
+const LS="ebb-v1",LOC="en-US",DAY=864e5,HOUR=36e5,OZ=29.5735;
+
+/* ==========================================================================
+   Helpers
+   ========================================================================== */
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromKey=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const shiftKey=(k,n)=>keyOf(addDays(fromKey(k),n));
+const todayKey=()=>keyOf(new Date());
+const daysBetween=(a,b)=>Math.round((fromKey(b)-fromKey(a))/DAY);
+const keyAt=t=>keyOf(new Date(t));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const el=(tag,cls,html)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n};
+const haptic=(ms=7)=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const clampNum=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-5);
+const fmtDate=(k,o)=>fromKey(k).toLocaleDateString(LOC,o);
+const shortDate=k=>fmtDate(k,{month:"short",day:"numeric"});
+const dayLabel=k=>fmtDate(k,{weekday:"short",month:"short",day:"numeric"});
+const timeOf=t=>new Date(t).toLocaleTimeString(LOC,{hour:"numeric",minute:"2-digit"});
+const minOf=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()};
+const strToMin=s=>{const[h,m]=String(s||"08:00").split(":").map(Number);return h*60+m};
+const minToStr=m=>`${pad(Math.floor(m/60)%24)}:${pad(m%60)}`;
+const clock=s=>{const m=strToMin(s),h=Math.floor(m/60);return `${h%12||12}:${pad(m%60)} ${h<12?"AM":"PM"}`};
+const nf=(x,d=0)=>Number(x).toLocaleString(LOC,{maximumFractionDigits:d});
+const MINUS="−",NNB=" ",DASH="–";
+const plural=(n,one,many)=>`${nf(n)} ${n===1?one:(many||one+"s")}`;
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+
+/* Lucide icons (lucide-static 0.577.0, ISC licence): the inner markup of each
+   24px glyph. Drawn by ic(); the stroke, caps and size come from svg.i. */
+const LUCIDE={
+  "activity":'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  "battery-medium":'<path d="M10 14v-4"/><path d="M22 14v-4"/><path d="M6 14v-4"/><rect x="2" y="6" width="16" height="12" rx="2"/>',
+  "bell":'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
+  "bluetooth":'<path d="m7 7 10 10-5 5V2l5 5L7 17"/>',
+  "chart-column":'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  "check":'<path d="M20 6 9 17l-5-5"/>',
+  "chevron-down":'<path d="m6 9 6 6 6-6"/>',
+  "chevron-left":'<path d="m15 18-6-6 6-6"/>',
+  "chevron-right":'<path d="m9 18 6-6-6-6"/>',
+  "chevrons-up-down":'<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>',
+  "circle-alert":'<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+  "circle-check":'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  "citrus":'<path d="M21.66 17.67a1.08 1.08 0 0 1-.04 1.6A12 12 0 0 1 4.73 2.38a1.1 1.1 0 0 1 1.61-.04z"/><path d="M19.65 15.66A8 8 0 0 1 8.35 4.34"/><path d="m14 10-5.5 5.5"/><path d="M14 17.85V10H6.15"/>',
+  "clock":'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  "coffee":'<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+  "cup-soda":'<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/>',
+  "download":'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+  "droplet":'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  "eye-off":'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+  "file-text":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  "flask-conical":'<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>',
+  "glass-water":'<path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z"/><path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/>',
+  "heart-pulse":'<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+  "house":'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  "leaf":'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  "lock":'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  "milk":'<path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"/><path d="M7 15a6.472 6.472 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/>',
+  "minus":'<path d="M5 12h14"/>',
+  "moon":'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+  "pill":'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+  "plus":'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  "radio":'<path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/>',
+  "refresh-cw":'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  "send":'<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+  "shield-check":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  "smartphone":'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  "soup":'<path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/>',
+  "stethoscope":'<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  "timer":'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+  "toilet":'<path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18"/><path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"/>',
+  "trending-down":'<path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/>',
+  "trending-up":'<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+  "upload":'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+  "user":'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  "watch":'<path d="M12 10v2.2l1.6 1"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/><circle cx="12" cy="12" r="6"/>',
+  "x":'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+};
+const ic=(name,cls)=>`<svg class="i${cls?" "+cls:""}" viewBox="0 0 24 24" aria-hidden="true">${LUCIDE[name]||""}</svg>`;
+const CHEV=ic("chevron-right","chev");
+const OK=ic("circle-check","ok");
+const WARN=ic("circle-alert","warn");
+/* A row's badge, as Settings separates its rows: a wash tile, its glyph in ink. */
+const badge=name=>`<span class="ico">${ic(name)}</span>`;
+/* A glyph placed inside a chart's own SVG (svg.i's CSS size would override it). */
+const glyph=(name,x,y,s)=>`<svg class="gi" x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24">${LUCIDE[name]}</svg>`;
+
+/* ==========================================================================
+   Vocabulary
+   ========================================================================== */
+const DRINKS=[["water","Water","glass-water"],["coffee","Coffee","coffee"],["tea","Tea","leaf"],["juice","Juice","citrus"],
+  ["milk","Milk","milk"],["soup","Soup","soup"],["other","Other","cup-soda"]];
+const drinkOf=id=>DRINKS.find(d=>d[0]===id)||DRINKS[DRINKS.length-1];
+/* How a visit's volume was known, most exact first. */
+const SRC={clip:"Ebb Clip",measured:"Measured",timed:"Timed",estimated:"Estimated"};
+const srcGroup=s=>s==="clip"?"clip":s==="measured"?"measured":"estimated";
+const FLAGS=[["urgent","Urgent"],["leak","Leaked"],["woke","Woke me up"],["pain","Pain"]];
+const flagName=f=>(FLAGS.find(x=>x[0]===f)||[f,f])[1];
+const CONDITIONS={hf:"Heart failure",aki:"Kidney injury (AKI)",ckd:"Chronic kidney disease",other:"Something else"};
+const DRUGS=[{id:"Furosemide",aka:"Lasix",mg:40,step:10},{id:"Torsemide",aka:"",mg:20,step:5},
+  {id:"Bumetanide",aka:"Bumex",mg:1,step:.5},{id:"Other",aka:"",mg:10,step:5}];
+const drugOf=id=>DRUGS.find(d=>d.id===id)||DRUGS[3];
+const LIMITS=[1000,1200,1500,1800,2000];
+/* Sizes a person can judge without a container. */
+const SIZES=[["s","Small",150],["m","Medium",300],["l","Large",450]];
+const CUPS=[["Small cup",120],["Cup",240],["Glass",350],["Bottle",500]];
+
+/* ==========================================================================
+   State
+   ========================================================================== */
+const BLANK=()=>({v:1,profile:null,
+  care:{people:[],share:true,weekly:true,sent:[]},
+  device:{paired:false,id:"EB-4F2A",battery:100,nearby:true,watch:false,rate:15,pairedAt:null},
+  entries:[],sample:false,sampleFrom:null,gone:[],
+  meta:{theme:"auto",lastKind:"in",backedUp:null}});
+let S=BLANK();
+function loadState(raw){
+  const p=typeof raw==="string"?JSON.parse(raw):raw;
+  if(!p||!Array.isArray(p.entries))throw new Error("not an Ebb log");
+  const b=BLANK();
+  const s=Object.assign(b,p);
+  s.care=Object.assign(BLANK().care,p.care);s.device=Object.assign(BLANK().device,p.device);s.meta=Object.assign(BLANK().meta,p.meta);
+  s.entries=p.entries.filter(e=>e&&e.id&&isFinite(e.t)&&(e.k==="in"||e.k==="out"||e.k==="dose"));
+  if(!Array.isArray(s.gone))s.gone=[];
+  return s;
+}
+try{const raw=localStorage.getItem(LS);if(raw)S=loadState(raw)}catch(e){S=BLANK()}
+function save(){
+  IDX=null;
+  try{localStorage.setItem(LS,JSON.stringify(S))}
+  catch(e){hud("Couldn’t save. This browser’s storage is full or blocked.",WARN)}
+}
+
+/* Entries grouped by day, rebuilt whenever they change. */
+let IDX=null;
+function dayOf(k){
+  if(!IDX){
+    IDX={};
+    for(const e of S.entries){const d=keyAt(e.t);(IDX[d]||(IDX[d]=[])).push(e)}
+    for(const d in IDX)IDX[d].sort((a,b)=>a.t-b.t);
+  }
+  return IDX[k]||[];
+}
+const findEntry=id=>S.entries.find(e=>e.id===id);
+
+/* ==========================================================================
+   Units: stored in mL, shown in mL or US fl oz
+   ========================================================================== */
+const isOz=()=>!!(S.profile&&S.profile.units==="oz");
+const unitName=()=>isOz()?"oz":"mL";
+const toUnit=ml=>isOz()?ml/OZ:ml;
+const fromUnit=v=>isOz()?v*OZ:v;
+const num=ml=>nf(Math.round(toUnit(ml)));
+const amt=ml=>`${num(ml)}${NNB}${unitName()}`;
+const amtH=ml=>`${num(ml)}<small>${unitName()}</small>`;
+const sgn=ml=>{const v=Math.round(toUnit(ml));return (v>0?"+":v<0?MINUS:"")+nf(Math.abs(v))};
+const sgnH=ml=>`${sgn(ml)}<small>${unitName()}</small>`;
+/* A day's worth, in litres: "1.5 L". */
+const vol=ml=>isOz()?amt(ml):`${nf(ml/1000,1)}${NNB}L`;
+
+/* ==========================================================================
+   Reading the log
+   ========================================================================== */
+const isNight=t=>{const h=new Date(t).getHours();return h<5||h>=23};
+function totals(k){
+  const r={in:0,out:0,net:0,visits:0,night:0,drinks:0,doses:[],src:{clip:0,measured:0,estimated:0},flags:{},any:false};
+  for(const e of dayOf(k)){
+    r.any=true;
+    if(e.k==="in"){r.in+=e.ml;r.drinks++}
+    else if(e.k==="out"){
+      r.out+=e.ml;r.visits++;if(isNight(e.t))r.night++;
+      r.src[srcGroup(e.src)]++;
+      for(const f of e.flags||[])r.flags[f]=(r.flags[f]||0)+1;
+    }else if(e.k==="dose")r.doses.push(e);
+  }
+  r.net=r.in-r.out;
+  return r;
+}
+function outBetween(t0,t1){
+  let s=0;
+  for(let k=keyAt(t0);k<=keyAt(t1);k=shiftKey(k,1))
+    for(const e of dayOf(k))if(e.k==="out"&&e.t>=t0&&e.t<t1)s+=e.ml;
+  return s;
+}
+/* What a dose did: urine passed in the six hours after it (most of a loop
+   diuretic's effect falls in that window). */
+const WINDOW=6*HOUR;
+function response(k){const d=totals(k).doses[0];return d?outBetween(d.t,d.t+WINDOW):null}
+/* The first day that counts: before it, days are not zeros, they are not days. */
+function firstDay(){
+  let f=S.profile&&S.profile.since||todayKey();
+  for(const e of S.entries){const k=keyAt(e.t);if(k<f)f=k}
+  return f;
+}
+function doseDays(){
+  dayOf(todayKey());
+  return Object.keys(IDX).sort().map(k=>{const d=IDX[k].find(e=>e.k==="dose");return d?{k,mg:d.mg,t:d.t,drug:d.drug}:null}).filter(Boolean);
+}
+/* Days the dose changed: the marker on every chart, and the first highlight. */
+function doseChanges(){
+  const out=[];let prev=null;
+  for(const d of doseDays()){if(prev&&d.mg!==prev.mg)out.push({k:d.k,from:prev.mg,to:d.mg});prev=d}
+  return out;
+}
+const keysBetween=(a,b)=>{const out=[];for(let k=a;k<=b;k=shiftKey(k,1))out.push(k);return out};
+/* A day the pill was due and not logged. Today counts only once it is two hours late. */
+function missedDose(k){
+  const P=S.profile;if(!P||!P.med)return false;
+  if(k<firstDay())return false;
+  if(totals(k).doses.length)return false;
+  if(k===todayKey())return minOf(Date.now())>strToMin(P.med.times[0])+120;
+  return true;
+}
+
+/* ==========================================================================
+   Sample data: 90 days of made-up readings, so the prototype has something to
+   show. A seeded generator, so a day comes out the same every time; today
+   fills in as the clock passes each planned visit, the way the clip would.
+   ========================================================================== */
+function rng(seed){
+  return()=>{seed=(seed+0x6d2b79f5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function lowerDose(med){const st=drugOf(med.drug).step;return Math.max(st,Math.round(med.mg/2/st)*st)}
+/* One day. Three generators, so the visits, the sources and the drinks each
+   stay put when another changes (pairing the clip changes only the sources). */
+function planDay(k){
+  const rv=rng(hash("ebb-v:"+k)),rs=rng(hash("ebb-s:"+k)),rd=rng(hash("ebb-d:"+k));
+  const between=(r,a,b)=>a+r()*(b-a);
+  const t0=fromKey(k).getTime(),at=m=>t0+Math.round(m)*60000;
+  const ago=daysBetween(k,todayKey());
+  const P=S.profile||{},med=P.med;
+  const dow=fromKey(k).getDay(),weekday=dow>0&&dow<6;
+  const E=[];
+  /* The story: the dose was doubled eight days ago, and one dose was missed four days ago. */
+  let dose=null,boost=0;
+  if(med&&med.times&&med.times.length&&ago!==4){
+    const low=ago>=8,mg=low?lowerDose(med):med.mg;
+    med.times.forEach((tm,i)=>{
+      const t=at(strToMin(tm)+between(rv,-5,20));
+      E.push({id:`s:${k}:p${i}`,k:"dose",t,mg,drug:med.drug});
+      if(i===0)dose=t;
+    });
+    boost=(low?230:620)+between(rv,-70,70);
+  }
+  const wake=between(rv,400,440),bed=between(rv,1335,1380);
+  const v=[{m:wake+between(rv,2,6),ml:between(rv,260,350)}];
+  if(dose){
+    const dm=(dose-t0)/60000;
+    [[45,70,.42],[120,150,.33],[215,255,.25]].forEach(([a,b,p],i)=>
+      v.push({m:dm+between(rv,a,b),ml:60+boost*p+between(rv,-25,25),post:i===0}));
+  }else v.push({m:between(rv,570,640),ml:between(rv,200,260)});
+  v.push({m:between(rv,740,790),ml:between(rv,130,200),lunch:true});
+  v.push({m:between(rv,920,970),ml:between(rv,130,200)});
+  v.push({m:between(rv,1090,1140),ml:between(rv,130,200)});
+  v.push({m:bed-between(rv,5,15),ml:between(rv,100,170)});
+  if(rv()<(dose?.3:.45))v.push({m:between(rv,150,270),ml:between(rv,170,250),night:true});
+  v.sort((a,b)=>a.m-b.m);
+  const visits=[];
+  for(const x of v){const last=visits[visits.length-1];if(last&&x.m-last.m<40){last.ml+=x.ml;last.post=last.post||x.post}else visits.push(Object.assign({},x))}
+  visits.forEach((x,i)=>{
+    let src="clip";
+    if(S.device.paired){if(x.lunch&&weekday&&rs()<.6)src=rs()<.5?"timed":"estimated";else if(rs()<.05)src="measured"}
+    else src=rs()<.65?"measured":"estimated";
+    const ml=src==="estimated"?(x.ml<225?150:x.ml<375?300:450):src==="measured"?Math.max(25,Math.round(x.ml/25)*25):Math.round(x.ml/5)*5;
+    const flags=[];
+    if(x.night)flags.push("woke");
+    if(x.post&&rs()<.3)flags.push("urgent");
+    if(rs()<.03)flags.push("leak");
+    E.push({id:`s:${k}:v${i}`,k:"out",t:at(x.m),ml,src,flags});
+  });
+  let n=0;
+  const drink=(m,id,ml)=>E.push({id:`s:${k}:d${n++}`,k:"in",t:at(m),ml:Math.round(ml/10)*10,drink:id});
+  if(rd()<.8)drink(wake+between(rd,25,45),"coffee",between(rd,200,260));
+  if(dose)drink((dose-t0)/60000+1,"water",between(rd,150,220));
+  if(rd()<.85)drink(between(rd,620,660),"water",between(rd,200,280));
+  if(rd()<.35)drink(between(rd,735,760),"soup",between(rd,220,280));else drink(between(rd,735,760),"water",between(rd,250,330));
+  if(rd()<.55)drink(between(rd,905,925),"tea",between(rd,200,260));
+  drink(between(rd,1110,1130),"water",between(rd,260,340));
+  if(rd()<.6)drink(between(rd,1235,1260),rd()<.3?"milk":"water",between(rd,140,220));
+  for(const e of E)e.demo=1;
+  return E;
+}
+/* Adds whatever the plan says has happened by now and is not here yet. */
+function topUpSample(){
+  if(!S.sample||!S.profile)return 0;
+  const now=Date.now(),today=todayKey();
+  const from=S.sampleFrom||shiftKey(today,-89);
+  const have=new Set(S.entries.map(e=>e.id)),gone=new Set(S.gone);
+  let added=0;
+  for(let k=from;k<=today;k=shiftKey(k,1))
+    for(const e of planDay(k))if(e.t<=now&&!have.has(e.id)&&!gone.has(e.id)){S.entries.push(e);added++}
+  if(added)IDX=null;
+  return added;
+}
+function lastMondays(n){
+  const out=[];let d=new Date();d.setHours(8,0,0,0);
+  if(d.getTime()>Date.now())d=addDays(d,-1);
+  while(d.getDay()!==1)d=addDays(d,-1);
+  for(let i=0;i<n;i++)out.push(addDays(d,-7*i).getTime());
+  return out;
+}
+function enableSample(){
+  S.entries=S.entries.filter(e=>!e.demo);S.gone=[];
+  S.sample=true;S.sampleFrom=shiftKey(todayKey(),-89);
+  if(S.profile&&S.profile.since>S.sampleFrom)S.profile.since=S.sampleFrom;
+  if(S.care.people.length&&!S.care.sent.length)
+    S.care.sent=lastMondays(3).map(t=>({id:uid(),t,kind:"Weekly summary",days:7,viewed:true,demo:1}));
+  topUpSample();
+}
+function clearSample(){
+  S.entries=S.entries.filter(e=>!e.demo);S.gone=[];S.sample=false;S.sampleFrom=null;
+  S.care.sent=S.care.sent.filter(x=>!x.demo);
+  if(S.profile)S.profile.since=keyOf(new Date(Math.min(Date.now(),...S.entries.map(e=>e.t))));
+  IDX=null;
+}
+/* The profile behind "Explore with sample data". */
+function demoProfile(){
+  S.profile={name:"Maria",condition:"hf",med:{drug:"Furosemide",mg:80,times:["08:00"]},limit:1500,units:"ml",since:todayKey()};
+  S.care.people=[{id:uid(),name:"Dr. Ana Rivera",role:"Cardiology",clinic:"Heart Failure Clinic"}];
+  S.care.share=true;S.care.weekly=true;S.care.sent=[];
+  S.device=Object.assign(BLANK().device,{paired:true,battery:86,pairedAt:Date.now()-89*DAY});
+  enableSample();
+}
+
+/* ==========================================================================
+   Overlays (the kit's components, as Habits and Calories drive them)
+   ========================================================================== */
+const UI=$("ui");
+let locks=0;
+function lock(on){locks=Math.max(0,locks+(on?1:-1));document.body.classList.toggle("locked",locks>0)}
+function overlay(cls){
+  const root=el("div","ov "+cls);
+  /* Modal for keyboard and VoiceOver: the page behind is inert, Escape closes
+     the top overlay only, and keyboard focus goes back where it came from. */
+  const ret=document.activeElement&&document.activeElement.matches("button:focus-visible")?document.activeElement:null;
+  const bg=document.querySelectorAll("body>.navbar,body>main,body>.tabbar,#onb");bg.forEach(n=>n.inert=true);
+  const onKey=e=>{if(e.key==="Escape"&&[...UI.querySelectorAll(".ov.in")].pop()===root){e.preventDefault();root.querySelector(".ov-back").click()}};
+  addEventListener("keydown",onKey);
+  UI.appendChild(root);lock(true);
+  let closed=false;
+  /* Reflow, then flip the class: a real transition that does not need rAF. */
+  root.show=()=>{void root.offsetWidth;root.classList.add("in")};
+  root.close=()=>{
+    if(closed)return;closed=true;
+    root.classList.remove("in");root.classList.add("out");lock(false);
+    removeEventListener("keydown",onKey);
+    if(!UI.querySelector(".ov.in"))bg.forEach(n=>n.inert=false);
+    if(ret&&ret.isConnected)ret.focus({preventScroll:true});
+    root.onclosed&&root.onclosed();
+    setTimeout(()=>root.remove(),460);
+  };
+  return root;
+}
+function alertBox({title,message,actions}){
+  return new Promise(res=>{
+    const root=overlay("alert-ov");
+    const back=el("div","ov-back");
+    const box=el("div","alert");
+    box.setAttribute("role","alertdialog");box.setAttribute("aria-modal","true");box.tabIndex=-1;
+    const id="al"+Math.random().toString(36).slice(2);
+    box.appendChild(el("div","alert-head",(title?`<b id="${id}t">${esc(title)}</b>`:"")+(message?`<p id="${id}m">${esc(message)}</p>`:"")));
+    if(title)box.setAttribute("aria-labelledby",id+"t");
+    if(message)box.setAttribute("aria-describedby",id+"m");
+    const acts=el("div","alert-acts"+(actions.length>2?" stack":""));
+    actions.forEach((a,i)=>{
+      const b=el("button","btn"+(a.style==="destructive"?" red":a.style==="cancel"?" gray":""),esc(a.label));
+      b.type="button";b.onclick=()=>{root.close();res("value"in a?a.value:i)};
+      acts.appendChild(b);
+    });
+    box.appendChild(acts);
+    back.onclick=()=>{root.close();res(null)};
+    root.append(back,box);
+    if([...acts.children].some(b=>b.scrollWidth>b.clientWidth+1))acts.classList.add("stack");
+    root.show();box.focus({preventScroll:true});
+  });
+}
+const confirmBox=(title,message,label="Delete",destructive=true)=>alertBox({title,message,actions:[
+  {label:"Cancel",style:"cancel",value:false},{label,style:destructive?"destructive":"default",value:true}]}).then(v=>v===true);
+function menu(anchor,items){
+  const root=overlay("menu-ov");
+  const back=el("div","ov-back clear");
+  const m=el("div","menu");
+  m.setAttribute("role","menu");m.tabIndex=-1;
+  items.forEach(it=>{
+    if(it.separator){const sp=el("div","menu-sep");sp.setAttribute("role","separator");m.appendChild(sp);return}
+    if(it.title){m.appendChild(el("div","menu-title",esc(it.title)));return}
+    const radio=it.selected!==undefined;
+    const b=el("button","mi"+(radio?"":" flush")+(it.destructive?" dest":""));
+    b.type="button";
+    if(radio){b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",String(!!it.selected))}
+    else b.setAttribute("role","menuitem");
+    b.innerHTML=(radio?`<span class="ind">${it.selected?'<span class="dot"></span>':""}</span>`:"")+
+      `<span class="lab">${esc(it.label)}${it.sub?`<small>${esc(it.sub)}</small>`:""}</span>`+(it.icon||"");
+    b.onclick=()=>{root.close();haptic();it.onSelect&&it.onSelect()};
+    m.appendChild(b);
+  });
+  m.style.visibility="hidden";
+  root.append(back,m);
+  const r=anchor.getBoundingClientRect(),P=8;
+  const w=Math.max(m.offsetWidth,anchor.dataset.menuWidth==="match"?r.width:0),h=m.offsetHeight,vw=innerWidth,vh=innerHeight;
+  if(anchor.dataset.menuWidth==="match")m.style.width=w+"px";
+  const left=clampNum(anchor.dataset.menuWidth==="match"?r.left:r.right-w,P,Math.max(P,vw-w-P));
+  let top=r.bottom+6,from="0";
+  if(top+h>vh-P){
+    if(r.top-h-6>=P){top=r.top-h-6;from=h+"px"}
+    else{top=clampNum((vh-h)/2,P,vh-h-P);from=h/2+"px"}
+  }
+  m.style.left=left+"px";m.style.top=top+"px";
+  m.style.transformOrigin=`${clampNum(r.left+r.width/2-left,14,Math.max(14,w-14))}px ${from}`;
+  m.style.visibility="";
+  void m.offsetWidth;m.classList.add("in");
+  root.show();m.focus({preventScroll:true});
+  back.onclick=()=>root.close();
+  return root;
+}
+/* A sheet, docked to the foot below 750px and a centred dialog above. Gray
+   `left` (Cancel), brand `right`; dirty() makes every way out ask first. */
+function sheet({title,left="Cancel",right,onRight,build,tall,dirty,quiet}){
+  const root=overlay("sheet-ov");
+  const back=el("div","ov-back");
+  const s=el("div","sheet"+(tall?" tall":""));
+  const zone=el("div","grab-zone",'<div class="grab"></div>');
+  const bar=el("div","sheet-head");
+  const tt=el("h2",null,esc(title||""));
+  tt.id="sh"+Math.random().toString(36).slice(2);
+  s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");s.setAttribute("aria-labelledby",tt.id);s.tabIndex=-1;
+  const xb=el("button","sheet-x",ic("x"));xb.type="button";xb.setAttribute("aria-label","Close");
+  bar.append(tt,xb);
+  const foot=el("div","sheet-foot");
+  const lb=el("button","btn gray l",esc(left||""));lb.type="button";
+  const rb=el("button","btn r"+(quiet?" gray":""),esc(right||""));rb.type="button";
+  rb.onclick=()=>{if(onRight&&onRight()===false)return;root.close()};
+  foot.append(lb,rb);
+  const paint=()=>{
+    const hasL=!!lb.textContent,hasR=!!rb.textContent&&typeof onRight==="function";
+    lb.classList.toggle("hidden",!hasL);rb.classList.toggle("hidden",!hasR);
+    foot.classList.toggle("hidden",!hasL&&!hasR);
+    s.classList.toggle("has-foot",hasL||hasR);
+    xb.classList.toggle("hidden",hasL);
+  };
+  paint();
+  const body=el("div","sheet-body");
+  body.addEventListener("scroll",()=>bar.classList.toggle("edge",body.scrollTop>0),{passive:true});
+  s.append(zone,bar,body,foot);
+  root.append(back,s);
+  const tryClose=()=>{
+    s.style.transform="";
+    if(dirty&&dirty()){
+      alertBox({title:"Discard changes?",actions:[{label:"Keep editing",style:"cancel",value:false},{label:"Discard",style:"destructive",value:true}]})
+        .then(v=>{if(v===true)root.close()});
+      return;
+    }
+    root.close();
+  };
+  lb.onclick=tryClose;xb.onclick=tryClose;back.onclick=tryClose;
+  root.setTitle=t=>{tt.textContent=t};
+  root.setRight=(t,enabled=true)=>{rb.textContent=t;rb.disabled=!enabled;paint()};
+  root.body=body;root.foot=foot;root.ok=rb;
+  /* A sheet that throws while building must still appear, or its invisible
+     backdrop sits over the app and swallows every tap. */
+  try{build(body,root)}catch(e){console.error(e);body.appendChild(el("p","foot","Something went wrong here."))}
+  root.show();if(!s.contains(document.activeElement))s.focus({preventScroll:true});
+  let y0=0,dy=0,dragging=false;
+  const down=e=>{
+    if(e.target.closest("button")||matchMedia("(min-width:750px)").matches)return;
+    dragging=true;y0=e.clientY;dy=0;s.style.transition="none";
+    try{zone.setPointerCapture(e.pointerId)}catch(err){}
+  };
+  const move=e=>{if(!dragging)return;dy=Math.max(0,e.clientY-y0);s.style.transform=`translateY(${dy}px)`;back.style.opacity=String(Math.max(0,1-dy/420))};
+  const up=()=>{if(!dragging)return;dragging=false;s.style.transition="";back.style.opacity="";if(dy>96)tryClose();else s.style.transform=""};
+  [zone,bar].forEach(n=>n.addEventListener("pointerdown",down));
+  zone.addEventListener("pointermove",move);zone.addEventListener("pointerup",up);zone.addEventListener("pointercancel",up);
+  return root;
+}
+/* The toast: what just happened, above the tab bar. VoiceOver hears it too. */
+const announce=t=>{const L=$("live");if(!L)return;L.textContent="";setTimeout(()=>L.textContent=t,60)};
+let hudTimer=null;
+function hud(text,icon,{long}={}){
+  announce(text);
+  const old=document.querySelector(".hud");if(old)old.remove();
+  const n=el("div","hud",(icon||OK)+`<span>${esc(text)}</span>`);
+  document.body.appendChild(n);
+  void n.offsetWidth;n.classList.add("in");
+  clearTimeout(hudTimer);
+  hudTimer=setTimeout(()=>{n.classList.remove("in");setTimeout(()=>n.remove(),300)},long?4000:1800);
+}
+/* A wheel column (UIPickerView). */
+const ROW=36;
+function wheel(values,index,onChange){
+  const w=el("div","wheel");
+  w.innerHTML=values.map(v=>`<i>${esc(v)}</i>`).join("");
+  const items=[...w.children];
+  const mark=i=>items.forEach((n,j)=>n.classList.toggle("on",j===i));
+  let idx=clampNum(index,0,values.length-1);mark(idx);
+  w.init=()=>{w.scrollTop=idx*ROW};
+  let raf=null,settle=null;
+  w.addEventListener("scroll",()=>{
+    if(!raf)raf=requestAnimationFrame(()=>{raf=null;const i=clampNum(Math.round(w.scrollTop/ROW),0,values.length-1);if(i!==idx){idx=i;mark(idx);haptic(4)}});
+    clearTimeout(settle);
+    /* The settle timer commits, so a frozen rAF only delays the highlight. */
+    settle=setTimeout(()=>{idx=clampNum(Math.round(w.scrollTop/ROW),0,values.length-1);mark(idx);onChange&&onChange(idx)},130);
+  },{passive:true});
+  w.setTo=i=>{idx=clampNum(i,0,values.length-1);mark(idx);w.scrollTo({top:idx*ROW,behavior:"smooth"})};
+  w.get=()=>idx;
+  w.addEventListener("click",e=>{const i=items.indexOf(e.target);if(i>=0&&i!==idx)w.setTo(i)});
+  return w;
+}
+/* Hour, minute and AM/PM wheels; onChange gets minutes after midnight. */
+function timeWheels(min,onChange){
+  const H=Array.from({length:12},(_,i)=>String(i||12)),M=Array.from({length:60},(_,i)=>pad(i));
+  const box=el("div","wheels tw");
+  const emit=()=>onChange&&onChange((hW.get()+(pW.get()?12:0))*60+mW.get());
+  const hW=wheel(H,Math.floor(min/60)%12,emit),mW=wheel(M,min%60,emit),pW=wheel(["AM","PM"],min>=720?1:0,emit);
+  box.append(hW,mW,pW);
+  box.init=()=>{hW.init();mW.init();pW.init()};
+  return box;
+}
+/* The inline calendar (UIDatePicker .inline), from Habits. */
+const MONTHS=Array.from({length:12},(_,i)=>new Date(2021,i,1).toLocaleDateString(LOC,{month:"long"}));
+const DOW=Array.from({length:7},(_,i)=>new Date(2021,7,1+i).toLocaleDateString(LOC,{weekday:"narrow"}));
+function calendar({value,min,max,onPick}){
+  const node=el("div","cal");
+  let view=fromKey(value);view.setDate(1);
+  const minD=fromKey(min),maxD=fromKey(max);minD.setDate(1);
+  const bar=el("div","cal-bar");
+  const title=el("button","cal-title",`<span></span>${ic("chevron-down")}`);title.type="button";
+  const nav=el("div","cal-nav");
+  const prev=el("button",null,ic("chevron-left")),next=el("button",null,ic("chevron-right"));
+  prev.type=next.type="button";
+  prev.setAttribute("aria-label","Previous month");next.setAttribute("aria-label","Next month");
+  title.setAttribute("aria-label","Choose month and year");
+  nav.append(prev,next);bar.append(title,nav);
+  const dow=el("div","cal-dow",DOW.map(d=>`<i>${esc(d)}</i>`).join(""));
+  const grid=el("div","cal-grid");
+  const wheels=el("div","cal-wheels wheels");
+  node.append(bar,dow,grid,wheels);
+  const y0=minD.getFullYear(),y1=maxD.getFullYear();
+  const years=Array.from({length:y1-y0+1},(_,i)=>String(y0+i));
+  let mW=null,yW=null;
+  const atMin=()=>view.getFullYear()===minD.getFullYear()&&view.getMonth()===minD.getMonth();
+  const atMax=()=>view.getFullYear()===maxD.getFullYear()&&view.getMonth()===maxD.getMonth();
+  function draw(dir){
+    title.firstChild.textContent=`${MONTHS[view.getMonth()]} ${view.getFullYear()}`;
+    prev.disabled=atMin();next.disabled=atMax();
+    const first=new Date(view.getFullYear(),view.getMonth(),1);
+    const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    let html="";
+    for(let i=0;i<first.getDay();i++)html+='<b class="pad">0</b>';
+    for(let d=1;d<=n;d++){
+      const k=keyOf(new Date(view.getFullYear(),view.getMonth(),d));
+      const out=k<min||k>max;
+      const cls=[out?"dim":"",k===todayKey()?"now":"",k===value?"sel":""].filter(Boolean).join(" ");
+      html+=`<button type="button" class="${cls}" aria-label="${esc(fmtDate(k,{weekday:"long",month:"long",day:"numeric",year:"numeric"}))}"`
+        +(k===value?' aria-current="date"':"")+(out?" disabled":` data-k="${k}"`)+`>${d}${!out&&dayOf(k).length?"<em></em>":""}</button>`;
+    }
+    for(let i=first.getDay()+n;i<42;i++)html+='<b class="pad">0</b>';
+    grid.className="cal-grid";void grid.offsetWidth;grid.innerHTML=html;
+    if(dir)grid.classList.add(dir>0?"slide-l":"slide-r");
+  }
+  function hop(n){
+    const v=new Date(view.getFullYear(),view.getMonth()+n,1);
+    if(keyOf(v)<keyOf(minD))return;
+    if(keyOf(v)>keyOf(new Date(maxD.getFullYear(),maxD.getMonth(),1)))return;
+    view=v;draw(n);haptic(4);
+    if(mW)mW.setTo(view.getMonth());if(yW)yW.setTo(view.getFullYear()-y0);
+  }
+  prev.onclick=()=>hop(-1);next.onclick=()=>hop(1);
+  grid.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-k]");if(!b)return;
+    haptic();
+    grid.querySelectorAll(".sel").forEach(n=>{n.classList.remove("sel");n.removeAttribute("aria-current")});
+    b.classList.add("sel");b.setAttribute("aria-current","date");
+    onPick&&onPick(b.dataset.k);
+  });
+  title.onclick=()=>{
+    if(!node.classList.contains("picking"))wheels.style.height=(grid.getBoundingClientRect().bottom-dow.getBoundingClientRect().top)+"px";
+    const on=node.classList.toggle("picking");
+    if(on&&!mW){
+      const commit=()=>{
+        const d=new Date(y0+yW.get(),mW.get(),1);
+        const lo=new Date(minD.getFullYear(),minD.getMonth(),1),hi=new Date(maxD.getFullYear(),maxD.getMonth(),1);
+        view=d<lo?lo:d>hi?hi:d;draw(0);
+      };
+      mW=wheel(MONTHS,view.getMonth(),commit);yW=wheel(years,view.getFullYear()-y0,commit);
+      wheels.append(mW,yW);mW.init();yW.init();
+    }
+    haptic();
+  };
+  draw(0);
+  return node;
+}
+function pickDate({value,min,max,title="Choose a day"}){
+  return new Promise(res=>{
+    let done=false;
+    const root=sheet({title,left:"",right:"Today",quiet:true,
+      onRight:()=>{if(!done){done=true;res(todayKey())}},
+      build:(body,r)=>body.appendChild(calendar({value,min,max,onPick:k=>{if(done)return;done=true;res(k);setTimeout(()=>r.close(),210)}}))});
+    root.onclosed=()=>{if(!done){done=true;res(null)}};
+  });
+}
+/* Segmented control: the thumb glides; it sizes itself only once it can measure. */
+function paintSeg(seg){
+  const btns=[...seg.querySelectorAll("button")],thumb=seg.querySelector(".thumb");
+  const i=btns.findIndex(b=>b.getAttribute("aria-pressed")==="true");
+  if(i<0){seg.classList.remove("on");return}
+  const w=(seg.clientWidth-6)/btns.length;
+  if(w<=0)return;
+  const was=seg.classList.contains("on");
+  if(!was)thumb.style.transition="none";
+  thumb.style.width=w+"px";thumb.style.transform=`translateX(${i*w}px)`;
+  if(!was){void thumb.offsetWidth;thumb.style.transition="";seg.classList.add("on")}
+}
+const segHTML=(id,items,value,label,cls="wide")=>`<div class="seg ${cls}" id="${id}" role="group" aria-label="${esc(label)}"><span class="thumb"></span>${
+  items.map(([v,t])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${String(v)===String(value)}">${esc(t)}</button>`).join("")}</div>`;
+function segPick(seg,v){seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(v))));paintSeg(seg)}
+addEventListener("resize",()=>document.querySelectorAll(".seg").forEach(paintSeg));
+const tgl=(on,label)=>`<button type="button" class="tgl" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}"><span></span></button>`;
+
+/* Swipe to delete. Every gesture has a tap path: the row opens its editor,
+   and Delete is at the editor's foot too. */
+const SW=96;
+let openRow=null;
+function hideAct(row){setTimeout(()=>{if(openRow!==row)row.classList.remove("reveal")},340)}
+function closeRow(){if(openRow){const r=openRow;r.querySelector(".sw-in").style.transform="";openRow=null;hideAct(r)}}
+addEventListener("scroll",closeRow,{passive:true});
+function swipeable(row){
+  const inner=row.querySelector(".sw-in");
+  row.addEventListener("pointerdown",e=>{
+    if(e.target.closest(".sw-act"))return;
+    const sx=e.clientX,sy=e.clientY,base=openRow===row?-SW:0;
+    let axis=null;
+    const move=ev=>{
+      const dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(axis===null){
+        if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){
+          axis="x";if(openRow&&openRow!==row)closeRow();
+          row.dataset.swiping="1";row.classList.add("reveal");inner.style.transition="none";
+          try{row.setPointerCapture(ev.pointerId)}catch(err){}
+        }else if(Math.abs(dy)>8){stop();return}
+      }
+      if(axis==="x"){ev.preventDefault();inner.style.transform=`translateX(${clampNum(base+dx,-SW-24,0)}px)`}
+    };
+    const up=ev=>{
+      if(axis==="x"){
+        const v=base+(ev.clientX-sx);inner.style.transition="";
+        if(v<-SW/2){inner.style.transform=`translateX(${-SW}px)`;openRow=row;haptic()}
+        else{inner.style.transform="";if(openRow===row)openRow=null;hideAct(row)}
+        setTimeout(()=>{delete row.dataset.swiping},0);
+      }
+      stop();
+    };
+    const stop=()=>{row.removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up)};
+    row.addEventListener("pointermove",move);addEventListener("pointerup",up);addEventListener("pointercancel",up);
+  });
+}
+
+/* ==========================================================================
+   Charts: thin marks, a hairline grid, one axis, and a tooltip on hover, tap
+   and arrow keys that lists every series at that point. The lists under
+   them carry the same numbers without hovering.
+   ========================================================================== */
+const niceStep=span=>{const raw=span/3,p=Math.pow(10,Math.floor(Math.log10(raw||1))),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p};
+const f1=v=>Math.round(v*10)/10;
+/* A column rounded 4px at its data end and square at the baseline. */
+function colPath(cx,y0,y1,w){
+  const up=y1<y0,h=Math.abs(y0-y1);if(h<.5)return "";
+  const r=Math.min(4,w/2,h),l=f1(cx-w/2),rr=f1(cx+w/2),a=f1(y0),b=f1(y1);
+  return up
+    ?`M${l} ${a}V${f1(y1+r)}Q${l} ${b} ${f1(l+r)} ${b}H${f1(rr-r)}Q${rr} ${b} ${rr} ${f1(y1+r)}V${a}Z`
+    :`M${l} ${a}V${f1(y1-r)}Q${l} ${b} ${f1(l+r)} ${b}H${f1(rr-r)}Q${rr} ${b} ${rr} ${f1(y1-r)}V${a}Z`;
+}
+/* The frame of a daily chart: a band per bar, ticks at clean values in the shown unit. */
+function frame(W,H,n,maxMl){
+  const L=40,R=6,T=18,B=22;
+  const maxU=Math.max(1,toUnit(maxMl)*1.04),st=niceStep(maxU),top=Math.ceil(maxU/st)*st;
+  const ticks=[];for(let v=0;v<=top+1e-9;v+=st)ticks.push(v);
+  const bw=(W-L-R)/n;
+  return {L,R,T,B,W,H,bw,top,ticks,x:i=>L+bw*(i+.5),y:ml=>T+(1-toUnit(ml)/top)*(H-T-B),yU:u=>T+(1-u/top)*(H-T-B)};
+}
+function gridSVG(f){
+  let s="";
+  for(const v of f.ticks){const Y=f1(f.yU(v));s+=`<line class="gl" x1="${f.L}" x2="${f.W-f.R}" y1="${Y}" y2="${Y}"/><text class="ax" x="${f.L-7}" y="${f1(Y+3.5)}" text-anchor="end">${nf(v)}</text>`}
+  return s;
+}
+const tipRow=(key,label,value)=>`<div class="r"><i class="${key}"></i>${esc(label)}<strong>${esc(value)}</strong></div>`;
+const tipHead=t=>`<div class="h">${esc(t)}</div>`;
+const tipHiders=new Set();
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".plot"))tipHiders.forEach(h=>h())},{passive:true});
+/* slots: [{cx (in the SVG's own units), html}]. maxD: how near the pointer must be. */
+function interact(wrap,svg,slots,{maxD=1e9,cross=true}={}){
+  if(!slots.length)return;
+  const tip=el("div","tip");tip.setAttribute("aria-hidden","true");wrap.appendChild(tip);
+  const xh=svg.querySelector(".xh");
+  let at=-1;
+  const scale=()=>svg.getBoundingClientRect().width/(svg.viewBox.baseVal.width||1);
+  const show=i=>{
+    at=i;const s=slots[i];
+    tip.innerHTML=s.html;
+    svg.classList.add("has-sel");
+    svg.querySelectorAll(".on").forEach(n=>n.classList.remove("on"));
+    svg.querySelectorAll(`[data-i="${i}"]`).forEach(n=>n.classList.add("on"));
+    if(xh&&cross){xh.setAttribute("x1",s.cx);xh.setAttribute("x2",s.cx);xh.style.opacity=".35"}
+    const sr=svg.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+    const px=s.cx*scale()+sr.left-wr.left,tw=tip.offsetWidth,ww=wrap.clientWidth;
+    tip.style.left=clampNum(px>ww/2?px-tw-12:px+12,4,Math.max(4,ww-tw-4))+"px";
+    tip.classList.add("in");
+  };
+  const hide=()=>{
+    if(at<0)return;at=-1;tip.classList.remove("in");svg.classList.remove("has-sel");
+    svg.querySelectorAll(".on").forEach(n=>n.classList.remove("on"));if(xh)xh.style.opacity="0";
+  };
+  tipHiders.add(hide);
+  const near=e=>{
+    const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/scale();
+    let best=-1,d=1e9;slots.forEach((s,i)=>{const dd=Math.abs(s.cx-x);if(dd<d){d=dd;best=i}});
+    return d<=maxD?best:-1;
+  };
+  const canHover=()=>matchMedia("(hover:hover)").matches;
+  svg.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!canHover())return;const i=near(e);if(i<0)hide();else if(i!==at)show(i)});
+  svg.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&canHover())hide()});
+  svg.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&canHover())return;const i=near(e);if(i<0||i===at)hide();else show(i)});
+  wrap.tabIndex=0;
+  wrap.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      e.preventDefault();const d=e.key==="ArrowRight"?1:-1;
+      show(clampNum(at<0?(d>0?0:slots.length-1):at+d,0,slots.length-1));
+    }else if(e.key==="Escape")hide();
+  });
+  wrap.addEventListener("blur",hide);
+}
+
+/* ==========================================================================
+   Today
+   ========================================================================== */
+let cur=todayKey();
+function dayTitle(k=cur){
+  const diff=daysBetween(k,todayKey());
+  if(diff===0)return "Today";
+  if(diff===1)return "Yesterday";
+  if(diff<7)return fmtDate(k,{weekday:"long"});
+  return fmtDate(k,{month:"long",day:"numeric"});
+}
+const minDay=()=>{const f=firstDay(),floor=shiftKey(todayKey(),-365);return f<floor?floor:f};
+function renderToday(){
+  if(cur>todayKey())cur=todayKey();
+  $("dateLabel").textContent=dayLabel(cur);
+  $("nextDay").disabled=cur>=todayKey();
+  $("prevDay").disabled=cur<=minDay();
+  renderSummary();renderMed();renderLimit();renderPromo();renderEntries();
+}
+function renderSummary(){
+  const c=$("sumCard"),t=totals(cur);
+  c.innerHTML=`<div class="figs">
+      <div class="fig"><span><i class="key"></i>Output</span><b>${amtH(t.out)}</b><em>${plural(t.visits,"visit")}</em></div>
+      <div class="fig"><span><i class="key in"></i>Intake</span><b>${amtH(t.in)}</b><em>${plural(t.drinks,"drink")}</em></div>
+      <div class="fig"><span>Balance</span><b>${sgnH(t.net)}</b><em>in ${MINUS} out</em></div>
+    </div>
+    <div class="plot" id="tl"></div>
+    <div class="legend"><span><i></i>Output</span><span><i class="in"></i>Intake</span>${t.doses.length?'<span><i class="win"></i>6 h after a dose</span>':""}</div>`;
+  const w=c.clientWidth;
+  if(w>0)drawTimeline($("tl"),w-24,t);
+}
+/* The day as it happened: a column up for each visit, down for each drink,
+   on a midnight-to-midnight axis, with the six hours after each dose shaded. */
+function drawTimeline(host,W,t){
+  const H=150,L=2,R=2,T=22,B=22;
+  const list=dayOf(cur),t0=fromKey(cur).getTime(),isToday=cur===todayKey(),now=Date.now();
+  const x=tt=>L+clampNum((tt-t0)/DAY,0,1)*(W-L-R);
+  const mid=T+(H-T-B)/2,half=(H-T-B)/2-3;
+  const vols=list.filter(e=>e.k!=="dose").map(e=>e.ml);
+  const vmax=Math.max(450,...vols);
+  const len=v=>Math.max(3,v/vmax*half);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${dayTitle()}: ${plural(t.visits,"visit")} totalling ${amt(t.out)}, ${plural(t.drinks,"drink")} totalling ${amt(t.in)}`)}">`;
+  ["12 AM","6 AM","Noon","6 PM","12 AM"].forEach((lab,i)=>{
+    const X=f1(L+i/4*(W-L-R));
+    if(i>0&&i<4)s+=`<line class="gl" x1="${X}" x2="${X}" y1="${T}" y2="${H-B}"/>`;
+    s+=`<text class="ax" x="${X}" y="${H-6}" text-anchor="${i===0?"start":i===4?"end":"middle"}">${lab}</text>`;
+  });
+  const nowX=isToday?x(now):null;
+  for(const d of t.doses){
+    const X0=x(d.t),X1=Math.min(x(d.t+WINDOW),W-R);
+    s+=`<rect class="win" x="${f1(X0)}" y="${T}" width="${f1(Math.max(2,X1-X0))}" height="${H-T-B}" rx="4"/>`;
+    s+=glyph("pill",f1(X0),T-17,13);
+    if(nowX==null||Math.abs(nowX-X0)>64)s+=`<text class="ax" x="${f1(X0+17)}" y="${T-6}">${esc(nf(d.mg,1))} mg</text>`;
+  }
+  s+=`<line class="base" x1="${L}" x2="${W-R}" y1="${mid}" y2="${mid}"/>`;
+  if(isToday){s+=`<line class="nowl" x1="${f1(nowX)}" x2="${f1(nowX)}" y1="${T-4}" y2="${H-B}"/><text class="ax" x="${f1(clampNum(nowX,14,W-14))}" y="${T-8}" text-anchor="middle">Now</text>`}
+  const slots=[];
+  list.forEach(e=>{
+    if(e.k==="dose")return;
+    const X=x(e.t),i=slots.length;
+    s+=e.k==="out"?`<path class="bo" data-i="${i}" d="${colPath(X,mid-1.5,mid-1.5-len(e.ml),5)}"/>`
+                  :`<path class="bi" data-i="${i}" d="${colPath(X,mid+1.5,mid+1.5+len(e.ml),5)}"/>`;
+    const what=e.k==="out"?"Output":drinkOf(e.drink)[1];
+    slots.push({cx:f1(X),html:tipHead(timeOf(e.t))+tipRow(e.k==="out"?"":"in",what,amt(e.ml))+
+      (e.k==="out"?tipRow("no",SRC[e.src]||"Manual",(e.flags||[]).map(flagName).join(", ")):"")});
+  });
+  s+="</svg>";
+  host.innerHTML=s;
+  interact(host,host.querySelector("svg"),slots,{maxD:16,cross:false});
+}
+function renderMed(){
+  const box=$("medBox"),P=S.profile,med=P&&P.med;
+  if(!med){box.innerHTML="";return}
+  const t=totals(cur),isToday=cur===todayKey();
+  const rows=med.times.map((tm,i)=>{
+    const d=t.doses[i];
+    const label=`${med.drug} ${nf(d?d.mg:med.mg,1)} mg`;
+    const sub=d?`Taken at ${timeOf(d.t)}`:isToday?`Due at ${clock(tm)}`:"Not logged";
+    return `<div class="cell tall">${badge("pill")}<span class="cl"><span class="ln">${esc(label)}</span><span class="sub${!d&&!isToday?" err":""}">${esc(sub)}</span></span>
+      ${d?`<button type="button" class="chip on" data-dose="${esc(d.id)}">${ic("check")}Taken</button>`:`<button type="button" class="chip" data-take="${i}">Mark taken</button>`}</div>`;
+  }).join("");
+  let resp="";
+  const d=t.doses[0];
+  if(d){
+    const end=Math.min(d.t+WINDOW,isToday?Date.now():d.t+WINDOW);
+    const got=outBetween(d.t,end),span=end-d.t;
+    /* The same stretch after each of the last seven doses before this day. */
+    const before=doseDays().filter(x=>x.k<cur),same=before.filter(x=>x.mg===d.mg);
+    const prev=(same.length?same:before).slice(-7).map(x=>outBetween(x.t,x.t+span));
+    const usual=mean(prev);
+    const hrs=span>=WINDOW-60000?"6 hours":span<HOUR?`${Math.max(1,Math.round(span/60000))} minutes`:`${nf(span/HOUR,1)} hours`;
+    resp=`<div class="cell block"><div class="resp"><b>${amt(got)}</b> passed in the ${hrs} after your dose</div>
+      ${usual!=null?`<div class="sub">Usual for ${esc(nf(d.mg,1))} mg over the same time: ${amt(usual)}</div>`:""}</div>`;
+  }
+  box.innerHTML=`<div class="shdr"><h2 class="t">Water pill</h2></div><div class="card">${rows}${resp}</div>`;
+}
+function renderLimit(){
+  const box=$("limitBox"),P=S.profile;
+  if(!P||!P.limit){box.innerHTML="";return}
+  const used=totals(cur).in,lim=P.limit,left=lim-used,isToday=cur===todayKey();
+  const cls=used>lim?"over":used>=lim*.9?"near":"";
+  const head=left<0?`${amt(-left)} over`:isToday?`${amt(left)} left`:`${amt(left)} under`;
+  box.innerHTML=`<div class="shdr"><h2 class="t">Fluid limit</h2><span class="x">${esc(vol(lim))} a day</span></div>
+    <div class="card"><div class="cell block ${cls}">
+      <div class="mtop"><b>${esc(head)}</b><span class="sub">${esc(amt(used))} of ${esc(amt(lim))}</span></div>
+      <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="${lim}" aria-valuenow="${Math.round(used)}" aria-label="Intake against your limit"><span style="width:${f1(Math.min(1,used/lim)*100)}%"></span></div>
+    </div></div>`;
+}
+const DEVICE_ART=`<svg class="dev-art" viewBox="0 0 210 150" aria-hidden="true">
+  <rect class="ln" x="16" y="14" width="48" height="62" rx="7"/>
+  <path class="ln" d="M60 70h118a7 7 0 0 1 0 14H60"/>
+  <path class="ln" d="M70 84c3 27 22 42 48 42h10c25 0 41-17 44-42"/>
+  <path class="ln" d="M104 125l-7 17h56l-7-17"/>
+  <path class="beam" d="M82 92 L118 124 L98 127 Z"/>
+  <path class="water" d="M92 114c8 3 16 3 24 0s16-3 24 0 16 3 22 0"/>
+  <rect class="clip" x="70" y="83" width="20" height="10" rx="3"/>
+</svg>`;
+function renderPromo(){
+  const box=$("promoBox");
+  if(S.device.paired||cur!==todayKey()){box.innerHTML="";return}
+  box.innerHTML=`<div class="card mt"><div class="promo">${DEVICE_ART}<div class="txt"><b>Record without lifting a finger</b>Ebb Clip sits under your toilet seat and logs every visit for you.</div></div>
+    <button type="button" class="btn" id="promoBtn">Set up Ebb Clip</button></div>`;
+  $("promoBtn").onclick=openPair;
+}
+function entryText(e){
+  if(e.k==="out")return {icon:"droplet",title:"Urine",sub:[timeOf(e.t),SRC[e.src]||"Manual",...(e.flags||[]).map(flagName)].join(" · "),val:amt(e.ml)};
+  if(e.k==="in"){const d=drinkOf(e.drink);return {icon:d[2],title:d[1],sub:[timeOf(e.t),e.note].filter(Boolean).join(" · "),val:amt(e.ml)}}
+  return {icon:"pill",title:`${e.drug} ${nf(e.mg,1)} mg`,sub:"Taken at "+timeOf(e.t),val:""};
+}
+function renderEntries(){
+  const box=$("entryList"),list=[...dayOf(cur)].sort((a,b)=>b.t-a.t),isToday=cur===todayKey();
+  if(!list.length){
+    box.innerHTML=`<div class="empty">${ic("droplet")}<b>${isToday?"Nothing yet today":"Nothing recorded"}</b><span>${isToday?"Add a drink or a bathroom visit, or let Ebb Clip do it.":"Nothing was logged on this day."}</span>${isToday?'<button type="button" class="btn" data-add>Add entry</button>':""}</div>`;
+    return;
+  }
+  box.innerHTML=list.map(e=>{const x=entryText(e);return `<div class="sw" data-id="${esc(e.id)}"><button class="sw-act" type="button" tabindex="-1">Delete</button><div class="sw-in"><button class="cell" type="button" data-id="${esc(e.id)}">${badge(x.icon)}<span class="cl"><span class="ln">${esc(x.title)}</span><span class="sub">${esc(x.sub)}</span></span><span class="cv">${esc(x.val)}</span></button></div></div>`}).join("");
+  box.querySelectorAll(".sw").forEach(swipeable);
+}
+$("entryList").addEventListener("click",e=>{
+  if(e.target.closest("[data-add]")){openEntry();return}
+  const act=e.target.closest(".sw-act");
+  if(act){const row=act.closest(".sw");openRow=null;removeEntry(row.dataset.id);return}
+  const b=e.target.closest(".cell[data-id]");if(!b)return;
+  const row=b.closest(".sw");
+  if(row.dataset.swiping)return;
+  if(openRow===row){closeRow();return}
+  if(openRow){closeRow();return}
+  const en=findEntry(b.dataset.id);if(en)openEntry(en);
+});
+$("medBox").addEventListener("click",e=>{
+  const take=e.target.closest("[data-take]"),done=e.target.closest("[data-dose]");
+  if(take){
+    const med=S.profile.med,i=+take.dataset.take;
+    const t=cur===todayKey()?Date.now():fromKey(cur).getTime()+strToMin(med.times[i])*60000;
+    S.entries.push({id:uid(),k:"dose",t,mg:med.mg,drug:med.drug});
+    save();renderAll();haptic();hud(`${med.drug} ${nf(med.mg,1)} mg logged`);
+  }else if(done){const en=findEntry(done.dataset.dose);if(en)openEntry(en)}
+});
+function removeEntry(id){
+  const en=findEntry(id);if(!en)return;
+  S.entries=S.entries.filter(x=>x.id!==id);
+  if(en.demo)S.gone.push(id);
+  save();renderAll();hud("Entry deleted");
+}
+$("prevDay").onclick=()=>{cur=shiftKey(cur,-1);haptic();showTab("today",true)};
+$("nextDay").onclick=()=>{cur=shiftKey(cur,1);haptic();showTab("today",true)};
+$("dateBtn").onclick=async()=>{
+  const k=await pickDate({value:cur,min:minDay(),max:todayKey()});
+  if(k&&k!==cur){cur=k;showTab("today",true)}
+};
+
+/* ==========================================================================
+   Adding and editing an entry
+   ========================================================================== */
+function defaultTime(){
+  if(cur===todayKey())return Date.now();
+  return fromKey(cur).getTime()+12*HOUR;
+}
+function openEntry(entry){
+  if(!S.profile)return;
+  const isNew=!entry;
+  const e=entry?JSON.parse(JSON.stringify(entry)):{id:uid(),k:S.meta.lastKind==="out"?"out":"in",ml:240,drink:"water",src:"measured",flags:[],t:defaultTime()};
+  if(isNew){e.inMl=240;e.outMl=300}
+  const before=JSON.stringify(e);
+  let timerIv=null,startAt=0,timed=!isNew&&e.src==="timed";
+  const title=isNew?"Add entry":e.k==="dose"?"Dose":e.k==="in"?"Edit drink":"Edit visit";
+  const root=sheet({title,right:isNew?"Add":"Save",
+    dirty:()=>JSON.stringify(e)!==before,
+    onRight:()=>{
+      if(e.k==="out"&&e.src==="timed"&&!timed){hud(timerIv?"Stop the timer first":"Time the visit first",WARN);return false}
+      if(e.k!=="dose"&&!(e.ml>0)){hud("Enter an amount first",WARN);return false}
+      const clean={id:e.id,k:e.k,t:e.t};
+      if(e.k==="in")Object.assign(clean,{ml:Math.round(e.ml),drink:e.drink||"water",note:(e.note||"").trim()||undefined});
+      if(e.k==="out")Object.assign(clean,{ml:Math.round(e.ml),src:e.src,flags:e.flags||[],note:(e.note||"").trim()||undefined});
+      if(e.k==="dose")Object.assign(clean,{mg:e.mg,drug:e.drug});
+      if(entry&&entry.demo)clean.demo=1;
+      const i=S.entries.findIndex(x=>x.id===e.id);
+      if(i>=0)S.entries[i]=clean;else S.entries.push(clean);
+      if(isNew&&e.k!=="dose")S.meta.lastKind=e.k;
+      save();renderAll();
+      hud(isNew?(e.k==="in"?`Added ${amt(clean.ml)} of ${drinkOf(clean.drink)[1].toLowerCase()}`:`Added ${amt(clean.ml)}`):"Saved");
+    },
+    build:(body,r)=>{
+      /* Kind: only a new entry can switch between a drink and a visit. */
+      if(isNew)body.insertAdjacentHTML("beforeend",segHTML("kind",[["in","Intake"],["out","Output"]],e.k,"Kind of entry"));
+      const panel=el("div");body.appendChild(panel);
+      const timeCard=el("div","card mt");body.appendChild(timeCard);
+      const drawPanel=()=>{
+        clearInterval(timerIv);timerIv=null;
+        if(e.k==="dose"){
+          panel.innerHTML=`<div class="lbl">Water pill</div><div class="card"><div class="cell">${badge("pill")}<span class="cl"><span class="ln">${esc(e.drug)} ${nf(e.mg,1)} mg</span></span></div></div>`;
+          return;
+        }
+        if(e.k==="in"){
+          panel.innerHTML=`<div class="lbl">Drink</div><div class="chips" id="drinks">${DRINKS.map(d=>`<button type="button" class="chip" data-d="${d[0]}" aria-pressed="${e.drink===d[0]}">${ic(d[2])}${d[1]}</button>`).join("")}</div>
+            <div class="lbl">Amount</div>${amountHTML()}
+            <div class="chips" style="justify-content:center;margin-top:12px">${CUPS.map(([n,ml])=>`<button type="button" class="chip" data-ml="${ml}">${esc(n)} <small>${esc(amt(ml))}</small></button>`).join("")}</div>
+            <div class="lbl">Note</div><div class="card"><label class="cell"><input class="cin left note" id="note" placeholder="Optional" autocomplete="off" enterkeyhint="done" value="${esc(e.note||"")}" aria-label="Note"></label></div>`;
+        }else{
+          const how=e.src==="clip"?"clip":e.src;
+          panel.innerHTML=(e.src==="clip"?`<div class="who">${badge("toilet")}<div class="txt"><b>Recorded by Ebb Clip</b>${esc(timeOf(e.t))}, while your phone was nearby</div><button type="button" class="btn gray" id="notMe">Not me</button></div>`
+              :`<div class="lbl">How do you know the amount?</div>${segHTML("how",[["measured","Measured"],["estimated","Estimated"],["timed","Timed"]],how,"How the amount was found")}`)
+            +`<div id="howBody"></div>
+            <div class="lbl">Anything else</div><div class="chips" id="flags">${FLAGS.map(([f,n])=>`<button type="button" class="chip" data-f="${f}" aria-pressed="${(e.flags||[]).includes(f)}">${esc(n)}</button>`).join("")}</div>`;
+          drawHow();
+        }
+        if(e.k==="in")bindAmount();
+        panel.querySelectorAll(".seg").forEach(paintSeg);
+      };
+      const amountHTML=()=>`<div class="amt"><button type="button" class="rb" data-step="-1" aria-label="Less">${ic("minus")}</button>
+        <span class="v"><input id="amt" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Amount in ${unitName()}" value="${Math.round(toUnit(e.ml||0))}"><span class="u">${unitName()}</span></span>
+        <button type="button" class="rb" data-step="1" aria-label="More">${ic("plus")}</button></div>`;
+      const fitAmt=()=>{const a=panel.querySelector("#amt");if(a)a.style.width=Math.max(2,String(a.value).length+.4)+"ch"};
+      const setMl=ml=>{e.ml=Math.max(0,ml);if(e.k==="in")e.inMl=e.ml;else e.outMl=e.ml;const a=panel.querySelector("#amt");if(a){a.value=Math.round(toUnit(e.ml));fitAmt()}};
+      const bindAmount=()=>{
+        const a=panel.querySelector("#amt");if(!a)return;fitAmt();
+        a.addEventListener("input",()=>{const v=parseFloat(a.value.replace(",","."));e.ml=isFinite(v)?fromUnit(v):0;if(e.k==="in")e.inMl=e.ml;else e.outMl=e.ml;fitAmt()});
+        a.addEventListener("focus",()=>setTimeout(()=>{try{a.select()}catch(err){}},0));
+      };
+      const drawHow=()=>{
+        const hb=panel.querySelector("#howBody");if(!hb)return;
+        clearInterval(timerIv);timerIv=null;
+        if(e.src==="estimated"){
+          hb.innerHTML=`<div class="sizes" style="margin-top:14px">${SIZES.map(([id,n,ml])=>`<button type="button" class="size" data-size="${ml}" aria-pressed="${Math.round(e.ml)===ml}">${ic("droplet")}<b>${n}</b><span>about ${esc(amt(ml))}</span></button>`).join("")}</div>
+            <p class="hint">A guess is fine. Your care team sees it marked as estimated.</p>`;
+        }else if(e.src==="timed"){
+          hb.innerHTML=`<div class="timer"><b id="tclock">0:00</b><span id="tml">Start when you begin, stop when you finish</span><button type="button" class="btn" id="tbtn">${ic("timer")}Start</button></div>
+            <p class="hint">Ebb turns seconds into millilitres with your usual flow, ${esc(amt(S.device.rate))} a second, learned by Ebb Clip. On a watch it is one tap.</p>`;
+        }else{
+          hb.innerHTML=amountHTML()+`<p class="hint">${e.src==="clip"?"Measured by the clip. Change it only if you know better.":"Read the line on your collection container."}</p>`;
+          bindAmount();
+        }
+      };
+      body.addEventListener("click",ev=>{
+        const kb=ev.target.closest("#kind button");
+        if(kb&&kb.dataset.v!==e.k){e.k=kb.dataset.v;segPick(body.querySelector("#kind"),e.k);e.ml=e.k==="in"?e.inMl:e.outMl;drawPanel();haptic();return}
+        const hb=ev.target.closest("#how button");
+        if(hb&&hb.dataset.v!==e.src){e.src=hb.dataset.v;segPick(body.querySelector("#how"),e.src);if(e.src==="estimated"&&!SIZES.some(x=>x[2]===Math.round(e.ml)))setMl(300);drawHow();haptic();return}
+        const d=ev.target.closest("[data-d]");if(d){e.drink=d.dataset.d;panel.querySelectorAll("[data-d]").forEach(x=>x.setAttribute("aria-pressed",String(x===d)));haptic();return}
+        const c=ev.target.closest("[data-ml]");if(c){setMl(+c.dataset.ml);haptic();return}
+        const st=ev.target.closest("[data-step]");
+        if(st){const step=isOz()?OZ:(e.k==="in"?10:25);setMl(Math.round((e.ml+(+st.dataset.step)*step)/step)*step);haptic(4);return}
+        const sz=ev.target.closest("[data-size]");if(sz){setMl(+sz.dataset.size);panel.querySelectorAll("[data-size]").forEach(x=>x.setAttribute("aria-pressed",String(x===sz)));haptic();return}
+        const f=ev.target.closest("[data-f]");
+        if(f){e.flags=e.flags||[];const k=f.dataset.f;e.flags=e.flags.includes(k)?e.flags.filter(x=>x!==k):[...e.flags,k];f.setAttribute("aria-pressed",String(e.flags.includes(k)));haptic();return}
+        if(ev.target.closest("#tbtn")){
+          const b=panel.querySelector("#tbtn");
+          if(!timerIv){
+            startAt=Date.now();
+            const tick=()=>{const sec=(Date.now()-startAt)/1000;panel.querySelector("#tclock").textContent=`${Math.floor(sec/60)}:${pad(Math.floor(sec%60))}`;
+              e.ml=Math.round(sec*S.device.rate/5)*5;panel.querySelector("#tml").textContent=`about ${amt(e.ml)}`};
+            tick();timerIv=setInterval(tick,250);b.innerHTML=ic("timer")+"Stop";b.classList.add("gray");
+          }else{clearInterval(timerIv);timerIv=null;b.innerHTML=ic("timer")+"Start again";b.classList.remove("gray");e.outMl=e.ml;timed=e.ml>0}
+          haptic();return;
+        }
+        if(ev.target.closest("#notMe")){
+          r.close();S.entries=S.entries.filter(x=>x.id!==e.id);if(entry&&entry.demo)S.gone.push(e.id);
+          save();renderAll();hud("Removed. Ebb Clip will learn from it",OK,{long:true});
+        }
+      });
+      body.addEventListener("input",ev=>{if(ev.target.id==="note")e.note=ev.target.value});
+      /* When: the day on screen, and a time that folds open into wheels. */
+      const when=()=>`${keyAt(e.t)===todayKey()?"Today":dayLabel(keyAt(e.t))}, ${timeOf(e.t)}`;
+      timeCard.innerHTML=`<button type="button" class="cell" id="whenBtn" aria-expanded="false"><span class="cl">Time</span><span class="cv" id="whenVal">${esc(when())}</span>${ic("chevron-down","chev")}</button>
+        <div class="fold" id="whenFold" inert><div></div></div>`;
+      const fold=timeCard.querySelector("#whenFold");
+      const tw=timeWheels(minOf(e.t),m=>{if(m===minOf(e.t))return;const d=new Date(e.t);d.setHours(Math.floor(m/60),m%60,0,0);e.t=d.getTime();timeCard.querySelector("#whenVal").textContent=when()});
+      fold.firstChild.appendChild(tw);tw.init();
+      timeCard.querySelector("#whenBtn").onclick=()=>{
+        const open=fold.classList.toggle("open");fold.inert=!open;
+        timeCard.querySelector("#whenBtn").setAttribute("aria-expanded",String(open));
+        timeCard.querySelector(".chev").style.transform=open?"rotate(180deg)":"";
+        if(open)tw.init();haptic();
+      };
+      drawPanel();
+      if(!isNew){
+        const del=el("button","btn-text danger",e.k==="dose"?"Undo dose":"Delete");del.type="button";
+        del.onclick=()=>{r.close();removeEntry(e.id)};
+        r.foot.prepend(del);
+      }
+      requestAnimationFrame(()=>body.querySelectorAll(".seg").forEach(paintSeg));
+      body.querySelectorAll(".seg").forEach(paintSeg);
+    }});
+  root.onclosed=()=>clearInterval(timerIv);
+}
+$("addBtn").onclick=()=>{haptic();openEntry()};
+$("addChip").onclick=()=>{haptic();openEntry()};
+
+/* ==========================================================================
+   Trends
+   ========================================================================== */
+let range=7,showAllDays=false;
+function avgOf(keys,f){const v=keys.map(f).filter(x=>x!=null);return v.length?mean(v):null}
+function renderTrends(){
+  $("range").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.r===range)));
+  paintSeg($("range"));
+  const body=$("trendBody");
+  const end=shiftKey(todayKey(),-1),start=shiftKey(end,-(range-1)),since=firstDay();
+  const keys=keysBetween(start,end);
+  const live=keys.filter(k=>k>=since);
+  if(!live.length){
+    body.innerHTML=`<div class="card mt"><div class="empty">${ic("chart-column")}<b>Trends start tomorrow</b><span>Each full day you record shows up here, next to the ones before it.</span></div></div>`;
+    return;
+  }
+  const med=S.profile&&S.profile.med,weekly=range>30;
+  body.innerHTML=`<div class="shdr"><h2 class="t">Highlights</h2></div><div class="card ins" id="insCard"></div>
+    <div class="shdr"><h2 class="t">Output and intake</h2><span class="x">${weekly?"weekly average, ":""}${unitName()} a day</span></div>
+    <div class="card" id="ioCard"></div>
+    <div class="tiles mt" id="tiles"></div>
+    ${med?`<div class="shdr"><h2 class="t">After each dose</h2><span class="x">first 6 hours</span></div><div class="card" id="doseCard"></div>`:""}
+    <div class="shdr"><h2 class="t">How visits were recorded</h2></div><div class="card" id="srcCard"></div>
+    <div class="shdr"><h2 class="t">Day by day</h2></div><div class="card" id="dayCard"></div>`;
+  renderHighlights($("insCard"),live);
+  ioChart($("ioCard"),keys,live,weekly);
+  renderTiles($("tiles"),live,keys);
+  if(med)doseChart($("doseCard"),keys,live,weekly);
+  renderSources($("srcCard"),live);
+  renderDays($("dayCard"),live);
+}
+/* Plain words for what the numbers say, most useful first. */
+function highlights(live){
+  const out=[],P=S.profile,med=P&&P.med;
+  const outAvg=ks=>avgOf(ks,k=>totals(k).any?totals(k).out:null);
+  const ch=doseChanges().pop(),yest=shiftKey(todayKey(),-1);
+  if(ch&&daysBetween(ch.k,todayKey())<=90){
+    const after=keysBetween(ch.k,yest).slice(-7),before=keysBetween(shiftKey(ch.k,-7),shiftKey(ch.k,-1)).filter(k=>k>=firstDay());
+    const a=outAvg(after),b=outAvg(before);
+    if(after.length>=3&&before.length>=3&&a!=null&&b!=null){
+      /* The difference of the rounded figures, so the sentence adds up as read. */
+      const r=v=>isOz()?Math.round(toUnit(v)):Math.round(v/100)/10,diff=r(a)-r(b),up=ch.to>ch.from;
+      const shown=v=>isOz()?`${nf(Math.abs(v))}${NNB}oz`:`${nf(Math.abs(v),1)}${NNB}L`;
+      out.push({icon:diff>=0?"trending-up":"trending-down",html:`Since your dose went ${up?"up":"down"} to <b>${nf(ch.to,1)} mg</b> on ${esc(shortDate(ch.k))}, you pass about <b>${esc(shown(diff))} ${diff>=0?"more":"less"}</b> a day: ${esc(shown(r(a)))}, against ${esc(shown(r(b)))} before.`});
+    }
+  }
+  if(med){
+    const missed=live.filter(missedDose);
+    if(missed.length===1){
+      const k=missed[0],o=totals(k).out,lows=live.filter(x=>totals(x).any).map(x=>totals(x).out);
+      out.push({icon:"pill",html:`You missed your dose on ${esc(fmtDate(k,{weekday:"long",month:"short",day:"numeric"}))}. You passed <b>${esc(vol(o))}</b> that day${o<=Math.min(...lows)?", the least in this period":""}.`});
+    }else if(missed.length>1){
+      const mo=avgOf(missed,k=>totals(k).out),to=avgOf(live.filter(k=>!missed.includes(k)),k=>totals(k).out);
+      out.push({icon:"pill",html:`You missed <b>${missed.length} doses</b> in this period${mo!=null&&to?`, and passed ${esc(vol(Math.abs(to-mo)))} ${mo<to?"less":"more"} on those days`:""}.`});
+    }else out.push({icon:"circle-check",html:`You logged every dose in this period.`});
+  }
+  if(P&&P.limit){
+    const over=live.filter(k=>totals(k).in>P.limit).length;
+    out.push(over?{icon:"glass-water",html:`You went over your ${esc(vol(P.limit))} limit on <b>${over} of these ${plural(live.length,"day")}</b>.`}
+                 :{icon:"glass-water",html:`You stayed within your ${esc(vol(P.limit))} limit every day.`});
+  }
+  const net=avgOf(live,k=>totals(k).any?totals(k).net:null);
+  if(net!=null)out.push({icon:"droplet",html:Math.abs(net)<50?`What you drank and what you passed came out about even.`
+    :net<0?`On average you passed <b>${esc(amt(-net))}</b> more than you drank each day.`
+    :`On average you drank <b>${esc(amt(net))}</b> more than you passed each day.`});
+  return out.slice(0,4);
+}
+function renderHighlights(box,live){
+  const h=highlights(live);
+  box.innerHTML=h.length?h.map(x=>`<div class="cell">${badge(x.icon)}<div class="txt">${x.html}</div></div>`).join(""):`<div class="empty">${ic("chart-column")}<b>Nothing stands out yet</b></div>`;
+}
+/* Groups days into bars: one a day, or one a week (averaged over the days that count). */
+function barsOf(keys,live,weekly){
+  const liveSet=new Set(live);
+  const groups=weekly?[]:keys.map(k=>[k]);
+  if(weekly)for(let i=keys.length;i>0;i-=7)groups.unshift(keys.slice(Math.max(0,i-7),i));
+  return groups.map(ks=>{
+    const lv=ks.filter(k=>liveSet.has(k)&&totals(k).any);
+    const doses=ks.map(k=>totals(k).doses[0]).filter(Boolean);
+    return {k:ks[0],last:ks[ks.length-1],ks,n:lv.length,
+      out:lv.length?mean(lv.map(k=>totals(k).out)):null,
+      in:lv.length?mean(lv.map(k=>totals(k).in)):null,
+      mg:doses.length?doses[doses.length-1].mg:null,
+      missed:ks.filter(k=>liveSet.has(k)&&missedDose(k)).length};
+  });
+}
+function xLabels(f,bars,weekly){
+  let s="";const n=bars.length;
+  bars.forEach((b,i)=>{
+    let lab=null;
+    if(n<=7)lab=fmtDate(b.k,{weekday:"short"});
+    else if(!weekly&&(n-1-i)%7===0)lab=shortDate(b.k);
+    else if(weekly&&(n-1-i)%4===0)lab=shortDate(b.k);
+    if(lab)s+=`<text class="ax" x="${f1(clampNum(f.x(i),f.L+14,f.W-f.R-14))}" y="${f.H-6}" text-anchor="middle">${esc(lab)}</text>`;
+  });
+  return s;
+}
+/* Dose changes inside the chart: a hairline at the first day on the new dose. */
+function changeMarks(f,bars){
+  let s="";
+  for(const ch of doseChanges()){
+    const i=bars.findIndex(b=>b.ks.includes(ch.k));if(i<0)continue;
+    const X=f1(f.x(i)-f.bw/2);
+    s+=`<line class="mk" x1="${X}" x2="${X}" y1="${f.T-6}" y2="${f.H-f.B}"/>`;
+    const right=X>f.W-70;
+    s+=`<text class="ax" x="${right?X-4:X+4}" y="${f.T-8}" text-anchor="${right?"end":"start"}">${ch.to>ch.from?"Dose up":"Dose down"}, ${esc(nf(ch.to,1))} mg</text>`;
+  }
+  return s;
+}
+function ioChart(card,keys,live,weekly){
+  const W=card.clientWidth-24;if(W<=0)return;
+  const H=210,bars=barsOf(keys,live,weekly),P=S.profile;
+  const maxMl=Math.max(500,...bars.map(b=>Math.max(b.out||0,b.in||0)),P&&P.limit?P.limit:0);
+  const f=frame(W,H,bars.length,maxMl);
+  const bw=Math.min(24,Math.max(3,f.bw*.62));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Output and intake, ${weekly?"weekly averages":"a bar a day"}. The list under Day by day has every value.`)}">`+gridSVG(f)+changeMarks(f,bars);
+  if(P&&P.limit)s+=`<line class="lim" x1="${f.L}" x2="${f.W-f.R}" y1="${f1(f.y(P.limit))}" y2="${f1(f.y(P.limit))}"/>`;
+  s+=`<line class="xh" x1="0" x2="0" y1="${f.T}" y2="${f.H-f.B}"/>`;
+  const slots=[];
+  bars.forEach((b,i)=>{
+    if(b.out!=null)s+=`<path class="bo" data-i="${i}" d="${colPath(f.x(i),f.y(0),f.y(b.out),bw)}"/>`;
+    const head=weekly?`Week of ${shortDate(b.k)}`:dayLabel(b.k);
+    slots.push({cx:f1(f.x(i)),html:tipHead(head)+(b.n?tipRow("","Output",amt(b.out))+tipRow("in","Intake",amt(b.in))+tipRow("no","Balance",`${sgn(b.in-b.out)} ${unitName()}`)
+      +(P&&P.med?tipRow("no","Dose",b.missed&&!weekly?"Missed":b.mg?`${nf(b.mg,1)} mg`:DASH):""):tipRow("no","Nothing recorded",""))});
+  });
+  const pts=bars.map((b,i)=>b.in!=null?[f1(f.x(i)),f1(f.y(b.in)),i]:null).filter(Boolean);
+  if(pts.length>1)s+=`<polyline class="li" points="${pts.map(p=>p[0]+","+p[1]).join(" ")}"/>`;
+  /* Dots only where they have room; with 30 the line carries it and the last point ends it. */
+  (bars.length<=14?pts:pts.slice(-1)).forEach(p=>{s+=`<circle class="pi" data-i="${p[2]}" cx="${p[0]}" cy="${p[1]}" r="4"/>`});
+  s+=xLabels(f,bars,weekly)+"</svg>";
+  card.innerHTML=`<div class="plot">${s}</div><div class="legend"><span><i></i>Output</span><span><i class="ln"></i>Intake</span>${P&&P.limit?'<span><i class="lim"></i>Fluid limit</span>':""}${doseChanges().length?'<span><i class="mk"></i>Dose change</span>':""}</div>`;
+  interact(card.querySelector(".plot"),card.querySelector("svg"),slots);
+}
+function renderTiles(box,live,keys){
+  const prevKeys=keysBetween(shiftKey(keys[0],-keys.length),shiftKey(keys[0],-1)).filter(k=>k>=firstDay()&&totals(k).any);
+  const days=live.filter(k=>totals(k).any);
+  const cmp=(f,fmt)=>{
+    if(prevKeys.length<Math.ceil(keys.length/2))return "";
+    const a=avgOf(days,f),b=avgOf(prevKeys,f);if(a==null||b==null)return "";
+    const d=a-b;return Math.abs(toUnit(d))<(isOz()?1:20)?`same as the prior ${keys.length} days`:`${d>0?"+":MINUS}${fmt(Math.abs(d))} vs. prior ${keys.length} days`;
+  };
+  const o=avgOf(days,k=>totals(k).out),i=avgOf(days,k=>totals(k).in),n=avgOf(days,k=>totals(k).net);
+  const v=avgOf(days,k=>totals(k).visits),nt=avgOf(days,k=>totals(k).night);
+  const tile=(label,big,small)=>`<div class="tile"><span>${esc(label)}</span><b>${big}</b><small>${esc(small||" ")}</small></div>`;
+  box.innerHTML=tile("Output a day",o==null?DASH:amtH(o),cmp(k=>totals(k).out,amt))+tile("Intake a day",i==null?DASH:amtH(i),cmp(k=>totals(k).in,amt))
+    +tile("Balance a day",n==null?DASH:sgnH(n),"in "+MINUS+" out")+tile("Visits a day",v==null?DASH:nf(v,1),nt==null?"":`${nf(nt,1)} at night`);
+}
+function doseChart(card,keys,live,weekly){
+  const W=card.clientWidth-24;if(W<=0)return;
+  const liveSet=new Set(live);
+  const bars=barsOf(keys,live,weekly).map(b=>{const r=b.ks.filter(k=>liveSet.has(k)).map(response).filter(x=>x!=null);return Object.assign(b,{resp:r.length?mean(r):null})});
+  const done=doseDays().filter(d=>d.k<todayKey()),ch=doseChanges().pop();
+  const recent=(ch?done.filter(d=>d.k>=ch.k):done).slice(-7);
+  const avg=recent.length?mean(recent.map(d=>response(d.k))):null;
+  let note=recent.length?`after each ${nf(recent[recent.length-1].mg,1)} mg dose${ch?` since ${shortDate(ch.k)}`:`, last ${plural(recent.length,"dose")}`}`:"no doses logged yet";
+  if(ch){const pre=done.filter(d=>d.k<ch.k).slice(-7);if(pre.length)note+=`, against ${amt(mean(pre.map(d=>response(d.k))))} on ${nf(ch.from,1)} mg`}
+  const H=170,f=frame(W,H,bars.length,Math.max(400,...bars.map(b=>b.resp||0)));
+  const bw=Math.min(24,Math.max(3,f.bw*.62));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc("Urine passed in the 6 hours after each dose")}">`+gridSVG(f)+changeMarks(f,bars)+`<line class="xh" x1="0" x2="0" y1="${f.T}" y2="${f.H-f.B}"/>`;
+  const slots=[];
+  bars.forEach((b,i)=>{
+    if(b.resp!=null)s+=`<path class="bo" data-i="${i}" d="${colPath(f.x(i),f.y(0),f.y(b.resp),bw)}"/>`;
+    else if(b.missed&&!weekly)s+=`<circle class="miss" cx="${f1(f.x(i))}" cy="${f1(f.y(0)-6)}" r="3.5"/>`;
+    slots.push({cx:f1(f.x(i)),html:tipHead(weekly?`Week of ${shortDate(b.k)}`:dayLabel(b.k))+(b.resp!=null?tipRow("","In 6 hours",amt(b.resp))+tipRow("no","Dose",b.mg?`${nf(b.mg,1)} mg`:DASH):tipRow("no",b.missed?"Dose missed":"No dose logged",""))});
+  });
+  s+=xLabels(f,bars,weekly)+"</svg>";
+  card.innerHTML=`<div class="cap"><b>${avg==null?DASH:amtH(avg)}</b><span>${esc(note)}</span></div>
+    <div class="plot">${s}</div><div class="legend"><span><i></i>Passed in the 6 hours after a dose</span>${bars.some(b=>b.missed)&&!weekly?'<span><i style="background:none;box-shadow:inset 0 0 0 1.5px var(--muted);border-radius:50%"></i>Missed dose</span>':""}</div>`;
+  interact(card.querySelector(".plot"),card.querySelector("svg"),slots);
+}
+function renderSources(box,live){
+  const c={clip:0,measured:0,estimated:0};
+  live.forEach(k=>{const t=totals(k);for(const g in c)c[g]+=t.src[g]});
+  const all=c.clip+c.measured+c.estimated;
+  if(!all){box.innerHTML=`<div class="empty">${ic("droplet")}<b>No visits yet</b></div>`;return}
+  const parts=[["clip","Ebb Clip","var(--out)","Measured in the bowl"],["measured","Measured","var(--src-b)","With a collection container"],["estimated","Estimated","var(--src-c)","Guessed or timed, away from home"]];
+  box.innerHTML=`<div class="split" role="img" aria-label="${esc(parts.map(p=>`${p[1]} ${Math.round(c[p[0]]/all*100)}%`).join(", "))}">${parts.filter(p=>c[p[0]]).map(p=>`<i style="flex:${c[p[0]]};background:${p[2]}"></i>`).join("")}</div>`
+    +parts.map(p=>`<div class="cell"><i class="sw8" style="background:${p[2]}"></i><span class="cl"><span class="ln">${p[1]}</span><span class="sub">${p[3]}</span></span><span class="cv">${Math.round(c[p[0]]/all*100)}%</span></div>`).join("");
+}
+function renderDays(box,live){
+  const ks=[...live].reverse(),show=showAllDays?ks:ks.slice(0,14);
+  box.innerHTML=show.map(k=>{
+    const t=totals(k);
+    const bits=[t.any?plural(t.visits,"visit"):"Nothing recorded"];
+    if(S.profile&&S.profile.med)bits.push(t.doses.length?`${nf(t.doses[0].mg,1)} mg`:missedDose(k)?"dose missed":"");
+    return `<button type="button" class="cell" data-day="${k}"><span class="cl"><span class="ln">${esc(dayLabel(k))}</span><span class="sub${missedDose(k)?" err":""}">${esc(bits.filter(Boolean).join(" · "))}</span></span>
+      <span class="cv2"><b>${esc(amt(t.out))}</b> out<br>${esc(amt(t.in))} in</span>${CHEV}</button>`;
+  }).join("")+(ks.length>14?`<button type="button" class="cell" data-all><span class="cl" style="color:var(--link)">${showAllDays?"Show fewer":`Show all ${ks.length} days`}</span></button>`:"");
+}
+$("range").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;range=+b.dataset.r;showAllDays=false;haptic();renderTrends()});
+$("trendBody").addEventListener("click",e=>{
+  const d=e.target.closest("[data-day]");if(d){cur=d.dataset.day;showTab("today");return}
+  if(e.target.closest("[data-all]")){showAllDays=!showAllDays;renderTrends()}
+});
+
+/* ==========================================================================
+   Care team
+   ========================================================================== */
+const initials=n=>String(n).replace(/^(dr|mr|mrs|ms|nurse)\.?\s+/i,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";
+function relDay(t){
+  const k=keyAt(t),d=daysBetween(k,todayKey());
+  return d===0?`today at ${timeOf(t)}`:d===1?"yesterday":d<7?fmtDate(k,{weekday:"long"}):fmtDate(k,{month:"short",day:"numeric"});
+}
+function renderCare(){
+  const v=$("v-care"),c=S.care;
+  if(!c.people.length){
+    v.innerHTML=`<div class="card"><div class="empty">${ic("stethoscope")}<b>No care team yet</b><span>Add the doctor or nurse who looks after your fluids, and Ebb can send them your log.</span><button type="button" class="btn" data-care="add">Add someone</button></div></div>`;
+    return;
+  }
+  const who=c.people[0],last=c.sent[0];
+  v.innerHTML=`<div class="card">${c.people.map(p=>`<button type="button" class="cell tall" data-person="${esc(p.id)}"><span class="av">${esc(initials(p.name))}</span><span class="cl"><span class="ln">${esc(p.name)}</span><span class="sub">${esc([p.role,p.clinic].filter(Boolean).join(" · ")||"Care team")}</span></span>${CHEV}</button>`).join("")}
+      <button type="button" class="cell" data-care="add">${badge("plus")}<span class="cl">Add someone</span></button></div>
+    <button type="button" class="btn" data-care="send">${ic("send")}Send report now</button>
+    <p class="foot">${last?`Last sent ${esc(relDay(last.t))}${last.viewed?`, seen by ${esc(who.name)}`:""}.`:"Nothing sent yet."}</p>
+    <div class="shdr"><h2 class="t">Sharing</h2></div>
+    <div class="card">
+      <div class="cell"><span class="cl"><span class="ln">Share my log</span><span class="sub">Daily totals, every entry and its notes</span></span>${tgl(c.share,"Share my log")}</div>
+      <div class="cell"><span class="cl"><span class="ln">Weekly summary</span><span class="sub">Mondays at 8:00 AM</span></span>${tgl(c.weekly&&c.share,"Weekly summary")}</div>
+    </div>
+    <p class="foot">Only the people above see it. Ebb never sells or shares your data with anyone else.</p>
+    <div class="shdr"><h2 class="t">Alerts</h2><span class="x">set by ${esc(who.name)}</span></div>
+    <div class="card">
+      <div class="cell tall">${badge("bell")}<span class="cl"><span class="ln">Output under ${esc(amt(800))}</span><span class="sub">2 days in a row</span></span></div>
+      ${S.profile&&S.profile.limit?`<div class="cell tall">${badge("bell")}<span class="cl"><span class="ln">Over your fluid limit</span><span class="sub">3 days in a row</span></span></div>`:""}
+      ${S.profile&&S.profile.med?`<div class="cell tall">${badge("bell")}<span class="cl"><span class="ln">Two missed doses</span><span class="sub">in a week</span></span></div>`:""}
+    </div>
+    <p class="foot">Your care team hears about these at once, without waiting for the weekly summary.</p>
+    ${c.sent.length?`<div class="shdr"><h2 class="t">Sent</h2></div><div class="card">${c.sent.slice(0,6).map(x=>`<div class="cell">${badge("file-text")}<span class="cl"><span class="ln">${esc(x.kind)}</span><span class="sub">${esc(fmtDate(keyAt(x.t),{weekday:"short",month:"short",day:"numeric"}))}, ${esc(timeOf(x.t))}</span></span>${x.viewed?'<span class="badge ok"><i></i>Seen</span>':'<span class="badge neutral">Delivered</span>'}</div>`).join("")}</div>`:""}`;
+}
+$("v-care").addEventListener("click",e=>{
+  const a=e.target.closest("[data-care]"),p=e.target.closest("[data-person]"),sw=e.target.closest(".tgl");
+  if(a&&a.dataset.care==="add")openPerson();
+  else if(a&&a.dataset.care==="send")openReport();
+  else if(p)openPerson(S.care.people.find(x=>x.id===p.dataset.person));
+  else if(sw){
+    const which=sw.getAttribute("aria-label");
+    if(which==="Share my log"){S.care.share=!S.care.share;if(!S.care.share)S.care.weekly=false}
+    else{S.care.weekly=!S.care.weekly;if(S.care.weekly)S.care.share=true}
+    save();renderCare();haptic();
+  }
+});
+function openPerson(p){
+  const d=p?Object.assign({},p):{id:uid(),name:"",role:"",clinic:""},before=JSON.stringify(d);
+  sheet({title:p?p.name:"Add someone",right:p?"Save":"Add",dirty:()=>JSON.stringify(d)!==before,
+    onRight:()=>{
+      if(!d.name.trim()){hud("Add a name first",WARN);return false}
+      d.name=d.name.trim();d.role=d.role.trim();d.clinic=d.clinic.trim();
+      const i=S.care.people.findIndex(x=>x.id===d.id);if(i>=0)S.care.people[i]=d;else S.care.people.push(d);
+      save();renderCare();hud(p?"Saved":`${d.name} added`);
+    },
+    build:(body,r)=>{
+      body.innerHTML=`<label class="fld"><span>Name</span><input id="pn" autocomplete="off" placeholder="Dr. Ana Rivera" value="${esc(d.name)}"></label>
+        <label class="fld"><span>Role</span><input id="pr" autocomplete="off" placeholder="Cardiology" value="${esc(d.role)}"></label>
+        <label class="fld"><span>Clinic</span><input id="pc" autocomplete="off" placeholder="Heart Failure Clinic" value="${esc(d.clinic)}"><small>Ebb sends reports to the clinic’s secure inbox, not to an email address.</small></label>`;
+      body.addEventListener("input",ev=>{if(ev.target.id==="pn")d.name=ev.target.value;if(ev.target.id==="pr")d.role=ev.target.value;if(ev.target.id==="pc")d.clinic=ev.target.value});
+      if(p){const del=el("button","btn-text danger","Remove");del.type="button";
+        del.onclick=async()=>{if(await confirmBox(`Remove ${p.name}?`,"They will stop getting your log.","Remove")){r.close();S.care.people=S.care.people.filter(x=>x.id!==p.id);save();renderCare()}};
+        r.foot.prepend(del)}
+    }});
+}
+/* The report a clinician gets: the last fourteen days, one screen. */
+function reportHTML(keys){
+  const P=S.profile,since=firstDay(),ks=keys.filter(k=>k>=since);
+  const done=ks.filter(k=>k<todayKey()&&totals(k).any);
+  const avg=f=>avgOf(done,f);
+  const flags={};ks.forEach(k=>{const t=totals(k);for(const f in t.flags)flags[f]=(flags[f]||0)+t.flags[f]});
+  const src={clip:0,measured:0,estimated:0};ks.forEach(k=>{const t=totals(k);for(const g in src)src[g]+=t.src[g]});
+  const all=src.clip+src.measured+src.estimated||1;
+  const ch=doseChanges().filter(c=>c.k>=keys[0]).pop();
+  const med=P.med?`${P.med.drug} ${nf(P.med.mg,1)} mg ${P.med.times.length>1?"twice":"once"} a day${ch?` (${nf(ch.from,1)} mg until ${shortDate(shiftKey(ch.k,-1))})`:""}`:"No water pill";
+  const rows=[...ks].reverse().map(k=>{const t=totals(k);return `<tr><td>${esc(fmtDate(k,{month:"short",day:"numeric"}))}${k===todayKey()?"*":""}</td><td>${num(t.in)}</td><td>${num(t.out)}</td><td>${sgn(t.net)}</td><td>${t.visits}</td><td>${P.med?(t.doses.length?nf(t.doses[0].mg,1):missedDose(k)?"missed":DASH):DASH}</td></tr>`}).join("");
+  return `<div class="card rep">
+    <h3>Fluid report, ${esc(shortDate(keys[0]))} ${DASH} ${esc(shortDate(keys[keys.length-1]))}</h3>
+    <div class="meta">${esc(P.name||"Patient")} · ${esc(CONDITIONS[P.condition]||"")} · ${esc(med)}${P.limit?` · Limit ${esc(vol(P.limit))} a day`:""}</div>
+    <div class="plot" id="repPlot"></div>
+    <div class="legend"><span><i></i>Output</span><span><i class="ln"></i>Intake</span>${P.limit?'<span><i class="lim"></i>Limit</span>':""}</div>
+    <table><thead><tr><th>Day</th><th>In, ${unitName()}</th><th>Out, ${unitName()}</th><th>Balance</th><th>Visits</th><th>Dose, mg</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="sum">
+      <b>Averages</b> over ${plural(done.length,"full day")}: intake ${esc(avg(k=>totals(k).in)!=null?amt(avg(k=>totals(k).in)):DASH)}, output ${esc(avg(k=>totals(k).out)!=null?amt(avg(k=>totals(k).out)):DASH)}, ${esc(nf(avg(k=>totals(k).visits)||0,1))} visits (${esc(nf(avg(k=>totals(k).night)||0,1))} at night).<br>
+      <b>Flagged visits:</b> ${Object.keys(flags).length?esc(Object.entries(flags).map(([f,n])=>`${n} ${({urgent:"urgent",leak:"with a leak",woke:"at night",pain:"painful"})[f]||f}`).join(", ")):"none"}.<br>
+      <b>Recorded:</b> ${Math.round(src.clip/all*100)}% by Ebb Clip, ${Math.round(src.measured/all*100)}% measured, ${Math.round(src.estimated/all*100)}% estimated.<br>
+      * Today, so far.
+    </div></div>`;
+}
+function openReport(){
+  const who=S.care.people[0];if(!who)return;
+  const keys=keysBetween(shiftKey(todayKey(),-13),todayKey());
+  sheet({title:`Report for ${who.name}`,right:"Send",tall:true,
+    onRight:()=>{S.care.sent.unshift({id:uid(),t:Date.now(),kind:"Report",days:14,viewed:false});save();renderCare();hud(`Sent to ${who.name}`)},
+    build:body=>{
+      body.innerHTML=reportHTML(keys)+`<p class="foot">This is what ${esc(who.name)} receives. In this prototype nothing leaves your phone.</p>`;
+      const host=body.querySelector("#repPlot"),W=host.clientWidth;
+      if(W>0)miniChart(host,keys,W);
+    }});
+}
+function miniChart(host,keys,W){
+  const P=S.profile,bars=barsOf(keys,keys.filter(k=>k>=firstDay()&&k<todayKey()),false);
+  const f=frame(W,150,bars.length,Math.max(500,...bars.map(b=>Math.max(b.out||0,b.in||0)),P.limit||0));
+  const bw=Math.min(24,Math.max(3,f.bw*.62));
+  let s=`<svg viewBox="0 0 ${W} 150" role="img" aria-label="Output and intake for these fourteen days; the table below lists them">`+gridSVG(f)+changeMarks(f,bars);
+  if(P.limit)s+=`<line class="lim" x1="${f.L}" x2="${f.W-f.R}" y1="${f1(f.y(P.limit))}" y2="${f1(f.y(P.limit))}"/>`;
+  bars.forEach((b,i)=>{if(b.out!=null)s+=`<path class="bo" d="${colPath(f.x(i),f.y(0),f.y(b.out),bw)}"/>`});
+  const pts=bars.map((b,i)=>b.in!=null?`${f1(f.x(i))},${f1(f.y(b.in))}`:null).filter(Boolean);
+  if(pts.length>1)s+=`<polyline class="li" points="${pts.join(" ")}"/>`;
+  s+=xLabels(f,bars,true)+"</svg>";
+  host.innerHTML=s;
+}
+
+/* ==========================================================================
+   The clip: pairing (simulated) and its page
+   ========================================================================== */
+function pairFlow(host,{onDone,onLater}){
+  let step="intro",timer=null,iv=null;
+  const stop=()=>{clearTimeout(timer);clearInterval(iv)};
+  const draw=()=>{
+    stop();
+    if(step==="intro"){
+      host.innerHTML=`<div class="pair">${DEVICE_ART}<h2>Set up Ebb Clip</h2><p>It sits under the seat and measures each visit from the sound and the water line. Nothing to do once it is on.</p>
+        <ol class="steps"><li><b>1</b>Clip it under the back of the toilet seat, over the bowl.</li><li><b>2</b>Turn on Bluetooth and keep your phone close.</li></ol>
+        <button type="button" class="btn" data-a="search">${ic("bluetooth")}Search for Ebb Clip</button>${onLater?'<button type="button" class="btn ghost" data-a="later">Set up later</button>':""}</div>`;
+    }else if(step==="search"){
+      host.innerHTML=`<div class="pair"><div class="radar" aria-hidden="true"><i></i><i></i><i></i><b>${ic("bluetooth")}</b></div><h2>Looking for Ebb Clip</h2><p>Keep your phone within a few steps of the toilet.</p></div>`;
+      timer=setTimeout(()=>{step="found";draw()},1800);
+    }else if(step==="found"){
+      host.innerHTML=`<div class="pair"><div class="radar" aria-hidden="true"><i></i><i></i><i></i><b>${ic("bluetooth")}</b></div><h2>Found one</h2>
+        <div class="card"><div class="cell tall">${badge("toilet")}<span class="cl"><span class="ln">Ebb Clip</span><span class="sub">${esc(S.device.id)} · signal strong</span></span><span class="badge ok"><i></i>Ready</span></div></div>
+        <button type="button" class="btn" data-a="pair">Pair</button></div>`;
+    }else if(step==="pairing"){
+      host.innerHTML=`<div class="pair"><svg class="i spin spin-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><h2>Pairing</h2><p>This takes a few seconds.</p></div>`;
+      timer=setTimeout(()=>{step="flush";draw()},1400);
+    }else if(step==="flush"){
+      host.innerHTML=`<div class="pair">${DEVICE_ART}<h2>Flush once</h2><p>Ebb Clip learns where your toilet’s water sits when nobody is using it.</p>
+        <button type="button" class="btn" data-a="flushed">I flushed</button></div>`;
+    }else if(step==="learning"){
+      host.innerHTML=`<div class="pair">${DEVICE_ART}<h2>Learning the water line</h2><p>Hold on while the water settles.</p><div class="meter brand cal-meter"><span id="calBar" style="width:4%"></span></div></div>`;
+      let p=4;iv=setInterval(()=>{p=Math.min(100,p+12);const b=host.querySelector("#calBar");if(b)b.style.width=p+"%";if(p>=100){clearInterval(iv);timer=setTimeout(()=>{step="done";draw()},350)}},280);
+    }else{
+      host.innerHTML=`<div class="pair"><div class="bigok">${ic("check")}</div><h2>Ebb Clip is ready</h2><p>From now on every visit is recorded for you.</p>
+        <div class="card">
+          <div class="cell">${badge("battery-medium")}<span class="cl">Battery</span><span class="cv">100%</span></div>
+          <div class="cell tall">${badge("smartphone")}<span class="cl"><span class="ln">Records only you</span><span class="sub">Only when your phone or watch is in the room</span></span></div>
+          <div class="cell tall">${badge("lock")}<span class="cl"><span class="ln">No camera, no recordings</span><span class="sub">It keeps a volume and a time, nothing else</span></span></div>
+        </div>
+        <button type="button" class="btn" data-a="done">Done</button></div>`;
+    }
+  };
+  host.addEventListener("click",e=>{
+    const b=e.target.closest("[data-a]");if(!b)return;haptic();
+    const a=b.dataset.a;
+    if(a==="search")step="search";else if(a==="pair")step="pairing";else if(a==="flushed")step="learning";
+    else if(a==="later"){stop();onLater&&onLater();return}
+    else if(a==="done"){stop();onDone&&onDone();return}
+    draw();
+  });
+  draw();
+  return {stop};
+}
+function markPaired(){
+  S.device.paired=true;S.device.pairedAt=Date.now();S.device.battery=100;
+}
+function openPair(){
+  let flow=null;
+  const root=sheet({title:"Ebb Clip",left:"",
+    build:(body,r)=>{flow=pairFlow(body,{onDone:()=>{markPaired();save();renderAll();r.close();hud("Ebb Clip is ready")}})}});
+  root.onclosed=()=>flow&&flow.stop();
+}
+function lastClip(){let t=null;for(const e of S.entries)if(e.k==="out"&&e.src==="clip"&&(t==null||e.t>t))t=e.t;return t}
+function openDevice(){
+  if(!S.device.paired){openPair();return}
+  sheet({title:"Ebb Clip",left:"",build:(body,r)=>{
+    const today=dayOf(todayKey()).filter(e=>e.k==="out"&&e.src==="clip").length,last=lastClip();
+    body.innerHTML=`<div class="pair" style="padding-bottom:0">${DEVICE_ART}</div>
+      <div class="card mt">
+        <div class="cell">${badge("radio")}<span class="cl">Status</span><span class="badge ok"><i></i>Connected</span></div>
+        <div class="cell">${badge("battery-medium")}<span class="cl">Battery</span><span class="cv">${S.device.battery}%</span></div>
+        <div class="cell">${badge("clock")}<span class="cl">Last visit</span><span class="cv">${last?esc(relDay(last)):DASH}</span></div>
+        <div class="cell">${badge("droplet")}<span class="cl">Visits today</span><span class="cv">${today}</span></div>
+      </div>
+      <div class="card mt"><div class="cell"><span class="cl"><span class="ln">Only record me</span><span class="sub">When my phone or watch is in the room</span></span>${tgl(S.device.nearby,"Only record me")}</div></div>
+      <p class="foot">So the people you live with are never recorded. Turn it off only if you live alone.</p>
+      <div class="card mt"><button type="button" class="cell" data-a="sim">${badge("flask-conical")}<span class="cl"><span class="ln">Simulate a visit</span><span class="sub">Prototype: what the clip would send</span></span></button></div>`;
+    const del=el("button","btn-text danger","Remove Ebb Clip");del.type="button";
+    del.onclick=async()=>{if(await confirmBox("Remove Ebb Clip?","Visits will no longer be recorded for you. What it recorded stays.","Remove")){r.close();S.device.paired=false;save();renderAll()}};
+    r.foot.classList.remove("hidden");r.foot.prepend(del);r.querySelector(".sheet").classList.add("has-foot");
+    body.addEventListener("click",ev=>{
+      if(ev.target.closest(".tgl")){S.device.nearby=!S.device.nearby;ev.target.closest(".tgl").setAttribute("aria-checked",String(S.device.nearby));save();haptic()}
+      if(ev.target.closest('[data-a="sim"]')){r.close();simulateVisit()}
+    });
+  }});
+}
+function simulateVisit(){
+  if(!S.device.paired){
+    alertBox({title:"Set up Ebb Clip first",message:"Visits come from the clip once it is paired.",actions:[{label:"Not now",style:"cancel",value:false},{label:"Set up",value:true}]})
+      .then(v=>{if(v)openPair()});
+    return;
+  }
+  const ml=Math.round((180+Math.random()*220)/5)*5;
+  S.entries.push({id:uid(),k:"out",t:Date.now(),ml,src:"clip",flags:[]});
+  save();cur=todayKey();
+  if(curTab==="today")renderAll();else showTab("today");
+  hud(`Ebb Clip recorded ${amt(ml)}`);
+}
+$("devChip").onclick=()=>{haptic();openDevice()};
+
+/* ==========================================================================
+   Settings
+   ========================================================================== */
+function renderSettings(){
+  const v=$("v-settings"),P=S.profile;if(!P)return;
+  const med=P.med,d=S.device;
+  v.innerHTML=`<div class="shdr"><h2 class="t">You</h2></div>
+    <div class="card">
+      <button type="button" class="cell" data-s="name"><span class="cl">Name</span><span class="cv">${esc(P.name||"Not set")}</span>${CHEV}</button>
+      <button type="button" class="cell" data-s="condition"><span class="cl">Tracking for</span><span class="cv">${esc(CONDITIONS[P.condition]||"Not set")}</span>${ic("chevrons-up-down","chev")}</button>
+      <button type="button" class="cell" data-s="limit"><span class="cl">Fluid limit</span><span class="cv">${P.limit?esc(vol(P.limit))+" a day":"None"}</span>${ic("chevrons-up-down","chev")}</button>
+      <div class="cell"><span class="cl">Units</span>${segHTML("units",[["ml","mL"],["oz","oz"]],P.units||"ml","Units","sm")}</div>
+    </div>
+    <div class="shdr"><h2 class="t">Water pill</h2></div>
+    <div class="card"><button type="button" class="cell tall" data-s="med">${badge("pill")}<span class="cl"><span class="ln">${med?esc(med.drug):"None"}</span><span class="sub">${med?esc(`${nf(med.mg,1)} mg · ${med.times.map(clock).join(" and ")}`):"Add one to see how each dose works"}</span></span>${CHEV}</button></div>
+    <div class="shdr"><h2 class="t">Devices</h2></div>
+    <div class="card">
+      <button type="button" class="cell tall" data-s="clip">${badge("toilet")}<span class="cl"><span class="ln">Ebb Clip</span><span class="sub">${d.paired?`Connected · battery ${d.battery}%`:"Not set up"}</span></span>${CHEV}</button>
+      <div class="cell tall">${badge("watch")}<span class="cl"><span class="ln">Watch</span><span class="sub">Time a visit away from home</span></span>${tgl(d.watch,"Watch")}</div>
+    </div>
+    <div class="shdr"><h2 class="t">Appearance</h2></div>
+    <div class="card"><div class="cell">${segHTML("theme",[["auto","Automatic"],["light","Light"],["dark","Dark"]],S.meta.theme,"Appearance")}</div></div>
+    <div class="shdr"><h2 class="t">Your data</h2></div>
+    <div class="card">
+      <button type="button" class="cell" data-s="export">${badge("download")}<span class="cl"><span class="ln">Export backup</span>${S.meta.backedUp?`<span class="sub">Last saved ${esc(relDay(S.meta.backedUp))}</span>`:""}</span></button>
+      <button type="button" class="cell" data-s="import">${badge("upload")}<span class="cl">Import backup</span></button>
+    </div>
+    <p class="foot">Everything stays in this browser. A backup file is the copy that survives a new phone.</p>
+    <div class="shdr"><h2 class="t">Prototype</h2></div>
+    <div class="card">
+      <button type="button" class="cell tall" data-s="sample">${badge("flask-conical")}<span class="cl"><span class="ln">${S.sample?"Remove sample data":"Add sample data"}</span><span class="sub">${S.sample?"90 days of made-up readings are mixed in":"90 days of made-up readings, to explore"}</span></span></button>
+      <button type="button" class="cell" data-s="sim">${badge("droplet")}<span class="cl">Simulate an Ebb Clip visit</span></button>
+      <button type="button" class="cell" data-s="onboard">${badge("refresh-cw")}<span class="cl">Show the welcome again</span></button>
+      <button type="button" class="cell dest" data-s="erase">${badge("x")}<span class="cl">Erase everything</span></button>
+    </div>
+    <p class="foot">Ebb is a class prototype, not a medical device. Don’t change a medicine or how much you drink because of it; ask your care team.</p>`;
+  v.querySelectorAll(".seg").forEach(paintSeg);
+}
+$("v-settings").addEventListener("click",async e=>{
+  const P=S.profile;
+  const seg=e.target.closest(".seg button");
+  if(seg){
+    const id=seg.closest(".seg").id;
+    if(id==="units"){P.units=seg.dataset.v;save();renderAll()}
+    if(id==="theme"){S.meta.theme=seg.dataset.v;applyTheme();save();renderAll()}
+    haptic();return;
+  }
+  if(e.target.closest(".tgl")){S.device.watch=!S.device.watch;save();renderSettings();haptic();if(S.device.watch)hud("Watch connected");return}
+  const b=e.target.closest("[data-s]");if(!b)return;
+  const s=b.dataset.s;haptic();
+  if(s==="name")openName();
+  else if(s==="condition")menu(b,Object.entries(CONDITIONS).map(([k,n])=>({label:n,selected:P.condition===k,onSelect:()=>{P.condition=k;save();renderSettings()}})));
+  else if(s==="limit")menu(b,[...LIMITS.map(ml=>({label:`${vol(ml)} a day`,sub:isOz()?"":`${nf(Math.round(ml/OZ))} oz`,selected:P.limit===ml,onSelect:()=>{P.limit=ml;save();renderAll()}})),{label:"No limit",selected:!P.limit,onSelect:()=>{P.limit=null;save();renderAll()}}]);
+  else if(s==="med")openMed();
+  else if(s==="clip")openDevice();
+  else if(s==="export")exportBackup();
+  else if(s==="import")$("importFile").click();
+  else if(s==="sample"){
+    if(S.sample){if(await confirmBox("Remove sample data?","Your own entries stay.","Remove")){clearSample();save();renderAll();hud("Sample data removed")}}
+    else{enableSample();save();renderAll();hud("Sample data added")}
+  }
+  else if(s==="sim")simulateVisit();
+  else if(s==="onboard")startOnboarding(true);
+  else if(s==="erase"){
+    if(await confirmBox("Erase everything?","Every entry, your profile and your settings go. This cannot be undone.","Erase")){
+      try{localStorage.removeItem(LS)}catch(err){}
+      S=BLANK();IDX=null;cur=todayKey();applyTheme();startOnboarding();
+    }
+  }
+});
+function openName(){
+  const P=S.profile;let v=P.name||"";
+  sheet({title:"Name",right:"Save",dirty:()=>v!==(P.name||""),onRight:()=>{P.name=v.trim();save();renderSettings();hud("Saved")},
+    build:body=>{body.innerHTML=`<label class="fld"><span>What should Ebb call you?</span><input id="nm" autocomplete="given-name" value="${esc(v)}"><small>Your care team sees it on your reports.</small></label>`;
+      body.querySelector("#nm").addEventListener("input",ev=>{v=ev.target.value})}});
+}
+/* The water pill: which, how much and when. A changed dose is what the charts mark. */
+function medEditor(host,m,onChange){
+  const paint=()=>{
+    const dr=drugOf(m.drug);
+    host.innerHTML=`<div class="lbl">Which one</div><div class="chips" id="drugChips">${DRUGS.map(x=>`<button type="button" class="chip" data-drug="${x.id}" aria-pressed="${m.drug===x.id}">${esc(x.id)}${x.aka?` <small>${esc(x.aka)}</small>`:""}</button>`).join("")}</div>
+      <div class="lbl">Dose</div>
+      <div class="card"><div class="cell"><span class="cl">Each time</span><div class="stepper"><span class="cnt">${esc(nf(m.mg,1))}</span><div class="pm">
+        <button type="button" data-mg="-1" aria-label="Less">${ic("minus")}</button><button type="button" data-mg="1" aria-label="More">${ic("plus")}</button></div></div><span class="unit" style="color:var(--muted);font-size:15px">mg</span></div>
+        <div class="cell"><span class="cl">Times a day</span>${segHTML("often",[["1","Once"],["2","Twice"]],m.times.length,"Times a day","md")}</div>
+        ${m.times.map((t,i)=>`<button type="button" class="cell" data-time="${i}"><span class="cl">${m.times.length>1?(i?"Second dose":"First dose"):"Usually at"}</span><span class="cv">${esc(clock(t))}</span>${ic("chevron-down","chev")}</button><div class="fold" data-fold="${i}" inert><div></div></div>`).join("")}
+      </div>`;
+    host.querySelectorAll(".seg").forEach(paintSeg);
+    m.times.forEach((t,i)=>{
+      const fold=host.querySelector(`[data-fold="${i}"]`);
+      const tw=timeWheels(strToMin(t),mm=>{m.times[i]=minToStr(mm);host.querySelector(`[data-time="${i}"] .cv`).textContent=clock(m.times[i]);onChange&&onChange()});
+      fold.firstChild.appendChild(tw);tw.init();
+    });
+  };
+  host.addEventListener("click",e=>{
+    const d=e.target.closest("[data-drug]");
+    if(d){m.drug=d.dataset.drug;m.mg=drugOf(m.drug).mg;paint();onChange&&onChange();haptic();return}
+    const s=e.target.closest("[data-mg]");
+    if(s){const st=drugOf(m.drug).step;m.mg=Math.max(st,Math.round((m.mg+(+s.dataset.mg)*st)/st)*st);host.querySelector(".cnt").textContent=nf(m.mg,1);onChange&&onChange();haptic(4);return}
+    const o=e.target.closest("#often button");
+    if(o){const n=+o.dataset.v;m.times=n===2?[m.times[0]||"08:00",m.times[1]||"14:00"]:[m.times[0]||"08:00"];paint();onChange&&onChange();haptic();return}
+    const t=e.target.closest("[data-time]");
+    if(t){const fold=host.querySelector(`[data-fold="${t.dataset.time}"]`),open=fold.classList.toggle("open");fold.inert=!open;
+      t.querySelector(".chev").style.transform=open?"rotate(180deg)":"";if(open)fold.querySelector(".wheels").init();haptic()}
+  });
+  paint();
+}
+function openMed(){
+  const P=S.profile;
+  const m=P.med?JSON.parse(JSON.stringify(P.med)):{drug:"Furosemide",mg:40,times:["08:00"]};
+  const before=JSON.stringify(m);
+  sheet({title:"Water pill",right:"Save",dirty:()=>JSON.stringify(m)!==before,
+    onRight:()=>{P.med=m;save();renderAll();hud("Saved")},
+    build:(body,r)=>{
+      medEditor(body,m);
+      if(P.med){const del=el("button","btn-text danger","I don’t take one");del.type="button";
+        del.onclick=()=>{r.close();P.med=null;save();renderAll();hud("Water pill removed")};r.foot.prepend(del)}
+    }});
+}
+/* Backup: a file, the only copy that survives a lost phone. */
+function exportBackup(){
+  const stamp=todayKey();
+  const blob=new Blob([JSON.stringify({app:"ebb",v:1,exported:new Date().toISOString(),state:S},null,1)],{type:"application/json"});
+  const name=`ebb-backup-${stamp}.json`;
+  const file=new File([blob],name,{type:"application/json"});
+  const mark=()=>{S.meta.backedUp=Date.now();save();renderSettings()};
+  if(isIOS()&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:name}).then(()=>{mark();hud("Backup saved")}).catch(()=>{});
+    return;
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  mark();hud("Backup saved. Keep it somewhere safe",OK,{long:true});
+}
+$("importFile").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const p=JSON.parse(await f.text());
+    const next=loadState(p.state||p);
+    if(!(await confirmBox("Replace everything here?",`The backup has ${plural(next.entries.length,"entry","entries")}. What is on this phone now is replaced.`,"Replace")))return;
+    S=next;IDX=null;save();applyTheme();
+    if(!S.profile)startOnboarding();else{hideOnboarding();showTab("today")}
+    hud("Backup restored");
+  }catch(err){hud("That file isn’t an Ebb backup. Pick the .json file Ebb saved.",WARN,{long:true})}
+});
+
+/* ==========================================================================
+   Onboarding: a few quick questions, one a screen
+   ========================================================================== */
+let OB=null;
+const OB_FLOW=["welcome","name","condition","pill","pillDetail","limit","care","device","done"];
+function startOnboarding(again){
+  const P=S.profile;
+  OB={step:"welcome",again:!!again,name:P?P.name:"",condition:P?P.condition:null,
+    pill:P?(P.med?(P.med.times.length>1?"twice":"once"):"no"):null,
+    med:P&&P.med?JSON.parse(JSON.stringify(P.med)):{drug:"Furosemide",mg:40,times:["08:00"]},
+    limit:P?(P.limit||"none"):null,careName:S.care.people[0]?S.care.people[0].name:"",careClinic:S.care.people[0]?S.care.people[0].clinic:"",
+    device:S.device.paired?"clip":null,paired:S.device.paired,sample:P?S.sample:true,hist:[]};
+  $("onb").classList.remove("hidden");
+  document.querySelectorAll("body>.navbar,body>main,body>.tabbar").forEach(n=>{n.inert=true;n.setAttribute("aria-hidden","true")});
+  obShow("welcome");
+}
+function hideOnboarding(){
+  $("onb").classList.add("hidden");
+  document.querySelectorAll("body>.navbar,body>main,body>.tabbar").forEach(n=>{n.inert=false;n.removeAttribute("aria-hidden")});
+  if(pairing){pairing.stop();pairing=null}
+}
+const obNeeded=id=>id!=="pillDetail"||OB.pill==="once"||OB.pill==="twice";
+function obProgress(){
+  const steps=OB_FLOW.filter(s=>s!=="welcome"&&s!=="done"&&obNeeded(s));
+  const i=steps.indexOf(OB.step);
+  return OB.step==="done"?1:i<0?0:(i+1)/(steps.length+1);
+}
+function obNext(){let i=OB_FLOW.indexOf(OB.step);do{i++}while(i<OB_FLOW.length-1&&!obNeeded(OB_FLOW[i]));OB.hist.push(OB.step);obShow(OB_FLOW[i])}
+function obBack(){if(pairing){pairing.stop();pairing=null}const prev=OB.hist.pop();if(prev)obShow(prev)}
+let pairing=null;
+const optRow=(v,title,sub,icon,on)=>`<button type="button" class="cell opt${sub?" tall":""}" role="radio" data-v="${esc(v)}" aria-checked="${!!on}">${icon?badge(icon):""}<span class="cl"><span class="ln">${esc(title)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}</span><span class="radio">${ic("check")}</span></button>`;
+function obShow(id){
+  OB.step=id;
+  const top=$("onb").querySelector(".onb-top .in"),body=$("onb").querySelector(".onb-in"),foot=$("onb").querySelector(".onb-foot");
+  const scroller=$("onb").querySelector(".onb-body");scroller.scrollTop=0;
+  if(id==="welcome"){
+    top.innerHTML=OB.again?`<span style="flex:1"></span><button type="button" class="btn-text" data-ob="close">Close</button>`:"";
+  }else if(id==="done"){
+    top.innerHTML=`<button type="button" class="mini" data-ob="back" aria-label="Back">${ic("chevron-left")}</button><div class="prog"><span style="width:100%"></span></div><span style="width:32px"></span>`;
+  }else{
+    const skip=["name","care"].includes(id);
+    top.innerHTML=`<button type="button" class="mini" data-ob="back" aria-label="Back">${ic("chevron-left")}</button><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(obProgress()*100)}"><span style="width:${f1(obProgress()*100)}%"></span></div>${skip?`<button type="button" class="btn-text" data-ob="skip">Skip</button>`:`<span style="width:32px"></span>`}`;
+  }
+  let html="",footHTML=`<div class="in"><button type="button" class="btn" data-ob="next">Continue</button></div>`;
+  if(id==="welcome"){
+    html=`<div class="hello"><svg class="logo" viewBox="0 0 96 96" aria-hidden="true"><rect class="bg" width="96" height="96" rx="22"/><clipPath id="dropClip"><path d="M48 15c7 12 22 24 22 41a22 22 0 0 1-44 0c0-17 15-29 22-41z"/></clipPath><path d="M48 15c7 12 22 24 22 41a22 22 0 0 1-44 0c0-17 15-29 22-41z" fill="#fff"/><path class="lvl" clip-path="url(#dropClip)" d="M20 60c7-5 12-5 19 0s12 5 19 0 12-5 19 0v30H20z"/></svg>
+      <h1>Ebb</h1><p>What you drink and what you pass, measured for you and shared with your care team.</p></div>
+      <div class="card feats">
+        <div class="cell">${badge("toilet")}<div class="txt">Records every bathroom visit<span>Ebb Clip sits under the seat. Nothing to measure, nothing to remember.</span></div></div>
+        <div class="cell">${badge("pill")}<div class="txt">Shows what each water pill does<span>See how much you pass in the hours after a dose.</span></div></div>
+        <div class="cell">${badge("stethoscope")}<div class="txt">Keeps your care team in the loop<span>A weekly summary, and an alert when something looks off.</span></div></div>
+      </div>`;
+    footHTML=`<div class="in"><button type="button" class="btn" data-ob="next">Get started</button><button type="button" class="btn gray" data-ob="demo">Explore with sample data</button><p class="fine">A class prototype, not a medical device.</p></div>`;
+  }else if(id==="name"){
+    html=`<h1 class="q">What should we call you?</h1><p class="qs">Your care team sees it on your reports.</p>
+      <label class="fld"><span>First name</span><input id="obName" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(OB.name)}"></label>`;
+  }else if(id==="condition"){
+    html=`<h1 class="q">What are you tracking for?</h1><p class="qs">It decides what Ebb watches most closely.</p>
+      <div class="card" role="radiogroup">${Object.entries(CONDITIONS).map(([k,n])=>optRow(k,n,{hf:"Fluid builds up when the heart pumps weakly",aki:"Kidneys recovering from a sudden injury",ckd:"Kidneys that have slowed over time",other:""}[k],null,OB.condition===k)).join("")}</div>`;
+    footHTML="";
+  }else if(id==="pill"){
+    html=`<h1 class="q">Do you take a water pill?</h1><p class="qs">Diuretics such as furosemide (Lasix) make you pass more urine. Ebb shows how much each dose does.</p>
+      <div class="card" role="radiogroup">${[["once","Yes, once a day"],["twice","Yes, twice a day"],["no","No"],["unsure","I’m not sure"]].map(([k,n])=>optRow(k,n,"",null,OB.pill===k)).join("")}</div>
+      <p class="foot">Not sure? It’s on your medicine list, often taken in the morning.</p>`;
+    footHTML="";
+  }else if(id==="pillDetail"){
+    if(OB.pill==="twice"&&OB.med.times.length<2)OB.med.times=[OB.med.times[0]||"08:00","14:00"];
+    if(OB.pill==="once")OB.med.times=[OB.med.times[0]||"08:00"];
+    html=`<h1 class="q">Which one, and how much?</h1><p class="qs">As written on the label. You can change it whenever your dose does.</p><div id="obMed"></div>`;
+  }else if(id==="limit"){
+    html=`<h1 class="q">Do you have a daily fluid limit?</h1><p class="qs">Many people with heart failure keep to 1.5 or 2 litres a day. Your care team sets it.</p>
+      <div class="card" role="radiogroup">${[[1500,"1.5 litres","About 50 oz, six glasses"],[2000,"2 litres","About 68 oz, eight glasses"],["none","No limit",""],["unsure","Not sure, I’ll ask",""]].map(([k,n,sub])=>optRow(k,n,sub,null,String(OB.limit)===String(k))).join("")}</div>`;
+    footHTML="";
+  }else if(id==="care"){
+    html=`<h1 class="q">Who looks after you?</h1><p class="qs">Ebb sends them a weekly summary, and an alert if your output drops. You can add them later.</p>
+      <label class="fld"><span>Doctor or nurse</span><input id="obCare" autocomplete="off" placeholder="Dr. Ana Rivera" value="${esc(OB.careName)}"></label>
+      <label class="fld"><span>Clinic</span><input id="obClinic" autocomplete="off" placeholder="Heart Failure Clinic" value="${esc(OB.careClinic)}"></label>`;
+  }else if(id==="device"){
+    if(OB.device==="clip"&&!OB.paired){
+      html=`<div id="obPair"></div>`;footHTML="";
+    }else{
+      html=`<h1 class="q">How will you record?</h1><p class="qs">You can switch at any time.</p>
+        <div class="card" role="radiogroup">${optRow("clip","With Ebb Clip","Clips under the seat and records every visit",
+          "toilet",OB.device==="clip")}${optRow("manual","On my own","Measure with a container, or estimate. Ebb helps with both","droplet",OB.device==="manual")}</div>
+        ${OB.paired?`<p class="foot">Ebb Clip is paired.</p>`:""}`;
+      footHTML=OB.device?footHTML:"";
+    }
+  }else if(id==="done"){
+    const P=OB;
+    const rows=[["Tracking for",CONDITIONS[P.condition]||"Not set"],["Water pill",P.pill==="once"||P.pill==="twice"?`${P.med.drug} ${nf(P.med.mg,1)} mg`:P.pill==="no"?"None":"Not sure yet"],
+      ["Fluid limit",typeof P.limit==="number"?`${nf(P.limit/1000,1)} L a day`:P.limit==="none"?"None":"Not sure yet"],["Care team",P.careName.trim()||"Add later"],["Recording",P.paired?"Ebb Clip":"On my own"]];
+    html=`<h1 class="q">${P.name.trim()?`You’re all set, ${esc(P.name.trim())}`:"You’re all set"}</h1><p class="qs">Change any of this in Settings.</p>
+      <div class="card">${rows.map(([a,b])=>`<div class="cell"><span class="cl">${esc(a)}</span><span class="cv">${esc(b)}</span></div>`).join("")}</div>
+      <div class="card mt"><div class="cell tall"><span class="cl"><span class="ln">Start with sample data</span><span class="sub">90 days of made-up readings to explore</span></span>${tgl(OB.sample,"Start with sample data")}</div></div>
+      <p class="foot">Remove the sample whenever you like, in Settings.</p>`;
+    footHTML=`<div class="in"><button type="button" class="btn" data-ob="finish">Start using Ebb</button></div>`;
+  }
+  body.innerHTML=html;foot.innerHTML=footHTML;
+  if(id==="pillDetail")medEditor(body.querySelector("#obMed"),OB.med);
+  if(id==="device"&&OB.device==="clip"&&!OB.paired){
+    pairing=pairFlow(body.querySelector("#obPair"),{
+      onDone:()=>{OB.paired=true;pairing=null;obNext()},
+      onLater:()=>{OB.device="manual";pairing=null;obNext()}});
+  }
+  body.querySelectorAll(".seg").forEach(paintSeg);
+}
+$("onb").addEventListener("input",e=>{
+  if(e.target.id==="obName")OB.name=e.target.value;
+  if(e.target.id==="obCare")OB.careName=e.target.value;
+  if(e.target.id==="obClinic")OB.careClinic=e.target.value;
+});
+$("onb").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".fld input")){e.preventDefault();obNext()}});
+$("onb").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o){
+    const v=o.dataset.v;haptic();
+    o.closest('[role="radiogroup"]').querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",String(x===o)));
+    if(OB.step==="condition")OB.condition=v;
+    else if(OB.step==="pill")OB.pill=v;
+    else if(OB.step==="limit")OB.limit=v==="none"||v==="unsure"?v:+v;
+    else if(OB.step==="device"){OB.device=v;if(v==="clip"&&!OB.paired){obShow("device");return}}
+    /* One tap answers: a moment to see the tick, then the next question. */
+    setTimeout(()=>{if(OB&&o.isConnected)obNext()},260);
+    return;
+  }
+  if(e.target.closest(".tgl")&&OB.step==="done"){OB.sample=!OB.sample;e.target.closest(".tgl").setAttribute("aria-checked",String(OB.sample));haptic();return}
+  const b=e.target.closest("[data-ob]");if(!b)return;
+  const a=b.dataset.ob;haptic();
+  if(a==="next"||a==="skip")obNext();
+  else if(a==="back")obBack();
+  else if(a==="close"){hideOnboarding();showTab(curTab)}
+  else if(a==="demo"){S=Object.assign(BLANK(),{meta:S.meta});demoProfile();save();hideOnboarding();cur=todayKey();showTab("today");hud("Sample data loaded: Maria, 90 days")}
+  else if(a==="finish")obFinish();
+});
+function obFinish(){
+  const today=todayKey(),O=OB;
+  const units=S.profile&&S.profile.units||"ml";
+  S.profile={name:O.name.trim(),condition:O.condition||"other",
+    med:O.pill==="once"||O.pill==="twice"?{drug:O.med.drug,mg:O.med.mg,times:O.med.times.slice(0,O.pill==="twice"?2:1)}:null,
+    limit:typeof O.limit==="number"?O.limit:null,units,since:S.profile&&S.profile.since||today};
+  if(O.careName.trim()){
+    const p=S.care.people[0];
+    if(p){p.name=O.careName.trim();p.clinic=O.careClinic.trim()}
+    else S.care.people=[{id:uid(),name:O.careName.trim(),role:"",clinic:O.careClinic.trim()}];
+  }
+  if(O.paired&&!S.device.paired)markPaired();
+  if(!O.paired)S.device.paired=false;
+  if(O.sample)enableSample();else if(S.sample)clearSample();
+  save();hideOnboarding();cur=todayKey();showTab("today");
+  hud(O.paired?"All set. Ebb Clip is recording":"All set");
+}
+
+/* ==========================================================================
+   Tabs, chrome, theme
+   ========================================================================== */
+function applyTheme(){
+  const t=S.meta.theme||"auto";
+  if(t==="auto")delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme=t;
+  document.querySelectorAll("meta[name=theme-color]").forEach(m=>{if(!m.dataset.media)m.dataset.media=m.media;
+    m.media=t==="auto"?m.dataset.media:((m.content==="#000000")===(t==="dark")?"all":"not all")});
+}
+const TITLES={today:"Today",trends:"Trends",care:"Care team",settings:"Settings"};
+let curTab="today";
+const tabTitle=t=>t==="today"?dayTitle():TITLES[t];
+const tabY={};
+function showTab(t,keepScroll){
+  const same=t===curTab;tabY[curTab]=scrollY;curTab=t;
+  for(const k in TITLES)$("v-"+k).classList.toggle("hidden",k!==t);
+  document.querySelectorAll(".tabbar button").forEach(b=>{if(b.dataset.tab===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+  closeRow();renderAll();
+  scrollTo(0,keepScroll?scrollY:same?0:(tabY[t]||0));syncNav();
+}
+document.querySelectorAll(".tabbar button").forEach(b=>b.addEventListener("click",()=>{haptic();if(b.dataset.tab==="today"&&curTab==="today")cur=todayKey();showTab(b.dataset.tab)}));
+function renderAll(){
+  if(!S.profile)return;
+  tipHiders.clear();
+  $("title").textContent=$("navTitle").textContent=tabTitle(curTab);
+  $("addBtn").classList.toggle("hidden",!(curTab==="today"||curTab==="trends"));
+  const chip=$("devChip");
+  chip.classList.toggle("hidden",curTab!=="today");
+  chip.classList.toggle("off",!S.device.paired);
+  chip.querySelector("span").textContent=S.device.paired?"Ebb Clip":"No clip";
+  chip.setAttribute("aria-label",S.device.paired?"Ebb Clip, connected":"Ebb Clip, not set up");
+  if(curTab==="today")renderToday();
+  else if(curTab==="trends")renderTrends();
+  else if(curTab==="care")renderCare();
+  else renderSettings();
+  document.querySelectorAll("main .seg").forEach(paintSeg);
+}
+/* The large title's own position drives the bar: material as it tucks under, the small title once it has gone. */
+function syncNav(){
+  const bar=$("navbar"),t=$("title").getBoundingClientRect(),edge=bar.getBoundingClientRect().bottom;
+  const span=t.height||1,left=t.bottom-edge;
+  bar.classList.toggle("material",t.top<edge-1);
+  bar.classList.toggle("titled",left<=span*.45);
+  $("big").style.opacity=String(clampNum(left/span,0,1));
+}
+addEventListener("scroll",syncNav,{passive:true});
+let resizeT=null;
+addEventListener("resize",()=>{syncNav();clearTimeout(resizeT);resizeT=setTimeout(()=>{if(curTab==="today"||curTab==="trends")renderAll()},120)});
+
+/* The day can tick over, and the sample's visits arrive, while the app sits open. */
+let seenDay=todayKey();
+function refresh(){
+  if(!S.profile)return;
+  if(todayKey()!==seenDay){if(cur===seenDay)cur=todayKey();seenDay=todayKey()}
+  if(topUpSample())save();
+  renderAll();
+}
+addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+setInterval(()=>{if(!document.hidden&&topUpSample()){save();if(!UI.querySelector(".ov"))renderAll()}},60000);
+
+/* Ask the browser to keep the data; a request, not a guarantee. */
+function askPersistence(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+if("serviceWorker" in navigator){
+  addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).catch(()=>{})});
+}
+
+applyTheme();
+if(!S.profile)startOnboarding();
+else{
+  if(topUpSample())save();
+  const h=(location.hash||"").slice(1);
+  showTab(TITLES[h]?h:"today");
+}
+askPersistence();
+addEventListener("pointerdown",function once(){removeEventListener("pointerdown",once);askPersistence()},{passive:true});
+</script>
+</body>
+</html>
