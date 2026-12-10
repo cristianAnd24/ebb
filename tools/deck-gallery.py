@@ -1,6 +1,6 @@
 """The deck pictures of one iteration as two images: every screen, and six for a single slide.
 
-    python Ebb/tools/deck-gallery.py Ebb/deck/v2 "Ebb, prototype v2"
+    python Ebb/tools/deck-gallery.py Ebb/deck/iteration-4 "Ebb, iteration 4"
 
 Writes <folder>-all-screens.png and <folder>-highlights.png next to the folder.
 """
@@ -37,6 +37,6 @@ def gallery(names, cols, w, out, title=None):
         d.text((x + w/2, y + h + 14), CAP.get(n, n), font=f, fill=(95, 95, 104), anchor="mt")
     bg.save(out); print(out, bg.size)
 allnames = sorted(p.stem for p in D.glob("*.png"))
-title = sys.argv[2] if len(sys.argv) > 2 else f"Ebb, prototype {D.name}"
+title = sys.argv[2] if len(sys.argv) > 2 else f"Ebb, {D.name.replace('-', ' ')}"
 gallery(allnames, 8, 360, D.parent / f"ebb-{D.name}-all-screens.png", f"{title}: every screen")
 gallery(["01-welcome","07-clip-ready","08-today","12-add-visit","15-trends","19-report"], 6, 420, D.parent / f"ebb-{D.name}-highlights.png")

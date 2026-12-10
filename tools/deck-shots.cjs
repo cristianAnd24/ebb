@@ -3,7 +3,7 @@
    shows neither). One folder per iteration of the prototype:
 
      NODE_PATH=<folder>/node_modules node Ebb/tools/deck-shots.cjs Ebb/deck/v2
-     python Ebb/tools/deck-gallery.py Ebb/deck/v2 "Ebb, prototype v2"
+     python Ebb/tools/deck-gallery.py Ebb/deck/iteration-4 "Ebb, iteration 4"
 
    deck/ is not published (.gitignore). Needs playwright-core 1.60.0, as kit/tools/shots.cjs does. */
 "use strict";

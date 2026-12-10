@@ -49,8 +49,8 @@ dose missed four days ago, a 1.5 L limit.
 python -m http.server 8731 -d Ebb          # then http://localhost:8731/
 python Ebb/tools/make_icons.py             # redraw the icons
 NODE_PATH=<folder>/node_modules node kit/tools/shots.cjs Ebb/tools/shots.cjs <outdir>   # every screen, light and dark
-NODE_PATH=<folder>/node_modules node Ebb/tools/deck-shots.cjs Ebb/deck/v2              # deck pictures, one folder per iteration
-python Ebb/tools/deck-gallery.py Ebb/deck/v2 "Ebb, prototype v2"                         # and their overview images
+NODE_PATH=<folder>/node_modules node Ebb/tools/deck-shots.cjs Ebb/deck/iteration-4              # deck pictures, one folder per iteration
+python Ebb/tools/deck-gallery.py Ebb/deck/iteration-4 "Ebb, iteration 4"                         # and their overview images
 ```
 
 `deck/` holds the pictures for the class slides and is not published.
